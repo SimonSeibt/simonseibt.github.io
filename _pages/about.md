@@ -6,7 +6,7 @@ subtitle: Senior Solution Architect
 
 profile:
   align: left
-  image: me.png
+  image: me_sketch_3.png
   image_circular: false # crops the image to make it circular <p>📧 simon.seibt@ieee.org</p><br/><br/>
   more_info: >
 

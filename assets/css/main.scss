@@ -85,59 +85,56 @@ blockquote {
   }
 }
 
-/* Keep desktop navigation visible when the legacy Bootstrap adapter is enabled. */
+/* Use the same icon navigation on desktop and mobile. */
+#navbar .container {
+  flex-wrap: nowrap;
+}
+
 #navbarNav {
-  visibility: visible;
+  display: none !important;
 }
 
-.mobile-nav-icons {
-  display: none;
+.navbar-icons {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-@media (max-width: 575px) {
-  #navbar .container {
-    flex-wrap: nowrap;
-  }
+.navbar-icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--global-text-color);
+}
 
-  #navbarNav {
-    display: none;
-  }
+.navbar-icon-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-  .mobile-nav-icons {
-    display: flex;
-    flex-shrink: 0;
-    margin-left: auto;
-  }
+.navbar-icon-link.active,
+.navbar-icon-link:hover {
+  color: var(--global-theme-color);
+  background: rgb(0 54 159 / 8%);
+}
 
-  .mobile-nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    color: var(--global-text-color);
-  }
+.navbar-icon-link:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: -2px;
+}
 
-  .mobile-nav-link svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .mobile-nav-link.active,
-  .mobile-nav-link:hover {
-    color: var(--global-theme-color);
-    background: rgb(0 54 159 / 8%);
-  }
-
-  .mobile-nav-link:focus-visible {
-    outline: 2px solid var(--global-theme-color);
-    outline-offset: -2px;
+@media (max-width: 359px) {
+  #navbar .navbar-brand {
+    font-size: 1rem;
+    margin-right: 0.5rem;
   }
 }
 
@@ -415,6 +412,63 @@ html[data-theme="dark"] .publications ol.bibliography li {
   color: var(--global-theme-color);
 }
 
+.update-card--news {
+  grid-template-columns: 64px minmax(0, 1fr) 24px;
+  align-items: start;
+}
+
+.update-card--news .update-content > :first-child {
+  margin-top: 0;
+}
+
+.news-collapsible {
+  cursor: pointer;
+}
+
+.news-collapsible:hover {
+  border-color: #aabbdc;
+}
+
+.news-collapsed .update-content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--news-preview-lines);
+  max-height: var(--news-preview-height);
+  overflow: hidden;
+}
+
+.update-news-toggle {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 24px;
+  height: 44px;
+  margin-top: calc(var(--news-preview-height, 64px) / 2 - 22px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--update-muted);
+  cursor: pointer;
+}
+
+.update-news-toggle[hidden] {
+  display: none;
+}
+
+.update-news-toggle svg {
+  transform: rotate(180deg);
+}
+
+.news-collapsed .update-news-toggle svg {
+  transform: none;
+}
+
+.update-news-toggle:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .update-title {
   font-weight: 600;
   line-height: 1.5;
@@ -496,6 +550,10 @@ html[data-theme="dark"] .updates-feed {
 
   .update-content {
     font-size: 0.9rem;
+  }
+
+  .update-card--news {
+    grid-template-columns: 52px minmax(0, 1fr) 24px;
   }
 }
 

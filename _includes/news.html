@@ -11,23 +11,40 @@
   >
     <ul class="updates-list">
       {% for item in news limit: news_limit %}
-        <li class="update-card">
+        <li class="update-card{% if page.url == '/' %} update-card--news{% endif %}">
           <time class="update-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">
             <span class="update-date__day">{{ item.date | date: '%-d' }}</span>
             <span class="update-date__month">{{ item.date | date: '%b' }}</span>
             <span class="update-date__year">{{ item.date | date: '%Y' }}</span>
           </time>
-          <div class="update-content">
+          <div class="update-content" id="news-content-{{ forloop.index }}">
             {% if item.inline %}
               {{ item.content | emojify }}
             {% else %}
               <a class="update-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
             {% endif %}
           </div>
+          {% if page.url == '/' %}
+            <button
+              class="update-news-toggle"
+              type="button"
+              aria-controls="news-content-{{ forloop.index }}"
+              aria-expanded="true"
+              aria-label="Collapse news from {{ item.date | date: '%-d %b %Y' }}"
+              hidden
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>
   </div>
+  {% if page.url == '/' %}
+    <script src="{{ '/assets/js/news-collapse.js' | relative_url }}" defer></script>
+  {% endif %}
 {% else %}
   <p>No news so far...</p>
 {% endif %}
