@@ -1,5 +1,28 @@
 (() => {
   const cards = document.querySelectorAll(".update-card--news");
+  const feed = cards[0]?.closest(".updates-feed--scrollable");
+  const visibleCards = Array.from(cards).slice(0, 4);
+
+  if (feed && cards.length > visibleCards.length) {
+    const list = feed.querySelector(".updates-list");
+    const dates = visibleCards.map((card) => card.querySelector(".update-date"));
+    const resizeFeed = () => {
+      const verticalInsets = (element) => {
+        const style = getComputedStyle(element);
+        return (
+          parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
+        );
+      };
+      const cardsHeight = visibleCards.reduce((total, card, index) => total + dates[index].getBoundingClientRect().height + verticalInsets(card), 0);
+      const gaps = parseFloat(getComputedStyle(list).rowGap) * (visibleCards.length - 1);
+      feed.style.maxHeight = `${cardsHeight + gaps + verticalInsets(feed)}px`;
+    };
+
+    const feedObserver = new ResizeObserver(resizeFeed);
+    feedObserver.observe(feed);
+    dates.forEach((date) => feedObserver.observe(date));
+    resizeFeed();
+  }
 
   cards.forEach((card) => {
     const date = card.querySelector(".update-date");
