@@ -302,9 +302,9 @@ Here are a few areas where I think it pays to be deliberate.
 
 <h2 id="final-takeaway">Final takeaway</h2>
 
-Looking back, I was fascinated by the pace of AI progress in 2026. The questions I kept coming back to were familiar engineering ones – how to design reliable systems, integrate components, manage complexity, and evaluate results against requirements.
+Looking back at 2026, I was fascinated by the pace of technological progress. Many of the central challenges involved familiar engineering questions, including system design, component integration, complexity management, and evaluation against requirements.
 
-I would continue to focus on those questions alongside advances in AI models. That perspective is equally important to me in education, where I see lasting value in combining software engineering fundamentals with a research-oriented approach to experimentation and evaluation.
+My recommendation is to focus on these aspects alongside advances in AI models, combining solid software engineering fundamentals with a research-oriented approach to experimentation and evaluation.
 
 ---
 
