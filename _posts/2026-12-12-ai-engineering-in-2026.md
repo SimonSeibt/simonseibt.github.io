@@ -60,7 +60,6 @@ thumbnail: assets/img/ai-engineering-2026/hero-thumb.webp
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
   }
   .ai-article-figure figcaption {
     margin-top: 0.6rem;
@@ -90,7 +89,7 @@ thumbnail: assets/img/ai-engineering-2026/hero-thumb.webp
 <p class="ai-article-deck">A retrospective on what mattered in AI Engineering in 2026.</p>
 
 <figure class="ai-article-hero">
-  <img src="{{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }}" srcset="{{ '/assets/img/ai-engineering-2026/hero-800.webp' | relative_url }} 800w, {{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }} 1672w" sizes="(max-width: 850px) calc(100vw - 30px), 820px"
+  <img class="img-fluid rounded z-depth-1" data-zoomable src="{{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }}" srcset="{{ '/assets/img/ai-engineering-2026/hero-800.webp' | relative_url }} 800w, {{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }} 1672w" sizes="(max-width: 850px) calc(100vw - 30px), 820px"
        width="1672" height="941" alt="Hand-drawn sketch of an AI model within a larger software system." fetchpriority="high">
 </figure>
 
@@ -124,10 +123,9 @@ Integrating a model raises a whole set of architectural questions.
 
 A model can generate a convincing answer, produce an image, or write code. But how do we know whether the answer is based on the right information, the image meets its requirements, or the code is maintainable? And how can we operate the application within realistic constraints on security, cost, and performance?
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/model-to-system.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/model-to-system.webp' | relative_url }}" width="1440" height="715" alt="Sketch illustrating complementary model-centric and system-centric engineering perspectives." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 1.</strong> Model capabilities and system reliability as complementary engineering perspectives.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/model-to-system.webp" class="img-fluid rounded z-depth-1" width=1440 height=715 alt="Sketch illustrating complementary model-centric and system-centric engineering perspectives." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 1.</strong> Model capabilities and system reliability as complementary engineering perspectives." %}
+</div>
 
 For me, 2026 reinforced an important engineering principle. Much of the practical value of AI models comes from how well we turn their capabilities into reliable systems.
 
@@ -143,10 +141,9 @@ Three questions helped me look at this from an architectural perspective.
 
 I find it useful to look at what each of these disciplines aims to achieve.
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/ai-disciplines.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/ai-disciplines.webp' | relative_url }}" width="1440" height="810" alt="Hand-drawn comparison of AI Research, Machine Learning Engineering and AI Engineering." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 2.</strong> Three complementary disciplines with distinct primary objectives and overlapping responsibilities.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/ai-disciplines.webp" class="img-fluid rounded z-depth-1" width=1440 height=810 alt="Hand-drawn comparison of AI Research, Machine Learning Engineering and AI Engineering." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 2.</strong> Three complementary disciplines with distinct primary objectives and overlapping responsibilities." %}
+</div>
 
 - **AI Research** focuses on advancing AI capabilities through new methods, model architectures, learning strategies, and scientific evaluation.
 - **Machine Learning Engineering** focuses on developing, optimizing, deploying, and maintaining models. Data pipelines, training, inference infrastructure, and MLOps are central aspects.
@@ -162,10 +159,9 @@ I see AI Engineering as an important link between AI research and practical appl
 
 What does all of this mean for the AI Engineering stack? Four areas stood out to me in 2026.
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/ai-system-stack.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/ai-system-stack.webp' | relative_url }}" width="1440" height="795" alt="Sketch of a layered AI system architecture with software and platform foundations, models and data, orchestration, and application interfaces." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 3.</strong> A conceptual AI Engineering stack. Evaluation, observability, security, and governance concern the system as a whole.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/ai-system-stack.webp" class="img-fluid rounded z-depth-1" width=1440 height=795 alt="Sketch of a layered AI system architecture with software and platform foundations, models and data, orchestration, and application interfaces." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 3.</strong> A conceptual AI Engineering stack. Evaluation, observability, security, and governance concern the system as a whole." %}
+</div>
 
 ### Software Engineering as the foundation
 
@@ -191,11 +187,13 @@ I would start with a simple retrieval baseline and evaluate the quality of the r
 
 ### Multimodal systems
 
-With my background in visual computing, I was particularly excited by how image understanding, generation, and editing could be combined with established image processing methods. Google’s [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)&nbsp;<a class="ai-article-citation" href="#ai-engineering-ref-4" aria-label="Reference 4">[4]</a>, introduced on December 8, illustrated the progress towards more controllable image editing, including the ability to target individual objects.
+With my background in visual computing, I was particularly excited by the advances in image generation and editing in 2026. Google’s [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)&nbsp;<a class="ai-article-citation" href="#ai-engineering-ref-4" aria-label="Reference 4">[4]</a>, for example, introduced on December 8, illustrated this progress with more precise object-level editing.
 
-Take the example of a generated product image. It may look highly realistic, yet its geometry or material could differ from the referenced product. A usable result may require a combination of reference imagery, segmentation, 3D data, generative models, postprocessing, and quality assessment.
+From an engineering perspective, I find it especially interesting how these capabilities can be combined with established image processing methods.
 
-Combining these methods can give us more control over the final image.
+Take the example of a generated product image. It may look highly realistic, yet its geometry, material, or brand logo could differ from those of the referenced product. A usable result may require a combination of reference imagery, segmentation, 3D data, generative models, postprocessing, and quality assessment.
+
+The goal is to achieve visually convincing results while preserving fidelity to the original product.
 
 ---
 
@@ -209,10 +207,9 @@ In a predefined workflow, the application defines the possible execution paths. 
 
 At a high level, the agent loop is straightforward. Observe the current state, determine the next step, execute an action when needed, check the result, and repeat until a stopping condition is met. Making that loop reliable requires explicit termination and recovery mechanisms.
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/agent-loop.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/agent-loop.webp' | relative_url }}" width="1440" height="760" alt="Sketch of a bounded agent loop with observation, decision, optional tool execution, result checking, and an application-controlled decision to continue, respond or stop." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 4.</strong> A conceptual agent loop. The runtime controls execution, evaluates stop conditions, and handles completion or escalation. The final response should indicate what could be verified.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/agent-loop.webp" class="img-fluid rounded z-depth-1" width=1440 height=760 alt="Sketch of a bounded agent loop with observation, decision, optional tool execution, result checking, and an application-controlled decision to continue, respond or stop." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 4.</strong> A conceptual agent loop. The runtime controls execution, evaluates stop conditions, and handles completion or escalation. The final response should indicate what could be verified." %}
+</div>
 
 I would set explicit boundaries from the outset – step, time, and cost limits, along with human approval for consequential operations. An agent should be able to return an incomplete result or escalate when it cannot fulfill its objective.
 
@@ -228,10 +225,9 @@ Imagine an agent assisting with a literature review. It could retrieve relevant 
 
 My approach would be to introduce agentic capabilities incrementally. The effectiveness of an agent depends on the reliability of the underlying components. Retrieval and persistent memory should be added according to the requirements of the task.
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/agentic-engineering-roadmap.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/agentic-engineering-roadmap.webp' | relative_url }}" width="1440" height="750" alt="Sketch showing seven complementary learning topics for agentic AI systems, from software foundations through model integration, tools, retrieval, orchestration, evaluation, and production." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 5.</strong> A suggested learning path for agentic systems. Evaluation and safety should be incorporated from the beginning and refined throughout.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/agentic-engineering-roadmap.webp" class="img-fluid rounded z-depth-1" width=1440 height=750 alt="Sketch showing seven complementary learning topics for agentic AI systems, from software foundations through model integration, tools, retrieval, orchestration, evaluation, and production." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 5.</strong> A suggested learning path for agentic systems. Evaluation and safety should be incorporated from the beginning and refined throughout." %}
+</div>
 
 For a new application, I would start with a basic single-agent loop and a handful of tools. That keeps state, execution, feedback, and termination explicit. An orchestration framework can then reduce implementation effort in areas such as state management and workflow coordination. Multi-agent architectures can be useful where responsibilities need to be separated, while introducing coordination overhead, additional costs, and further failure modes.
 
@@ -249,10 +245,9 @@ A successful proof of concept shows that an approach can work under the conditio
 
 My background shaped how I approach evaluation. A meaningful experiment requires a clear objective, representative data, a baseline, and a reproducible procedure. The same principles apply to AI applications.
 
-<figure class="ai-article-figure">
-  <a href="{{ '/assets/img/ai-engineering-2026/evaluation-loop.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/evaluation-loop.webp' | relative_url }}" width="1440" height="690" alt="Hand-drawn feedback loop for evaluating, diagnosing and improving an AI system." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 6.</strong> Evaluations provide a feedback loop for systematic improvement and regression testing.</figcaption>
-</figure>
+<div class="ai-article-figure">
+  {% include figure.liquid path="assets/img/ai-engineering-2026/evaluation-loop.webp" class="img-fluid rounded z-depth-1" width=1440 height=690 alt="Hand-drawn feedback loop for evaluating, diagnosing and improving an AI system." loading="lazy" zoomable=true avoid_scaling=true caption="<strong>Figure 6.</strong> Evaluations provide a feedback loop for systematic improvement and regression testing." %}
+</div>
 
 In addition to conventional unit and integration tests, one practice I have found particularly valuable is establishing task-specific evaluation datasets and measuring both individual components and end-to-end results.
 
