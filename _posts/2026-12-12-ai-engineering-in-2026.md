@@ -120,7 +120,7 @@ In this article, I share my observations from 2026 and the engineering practices
 
 The availability of foundation models through APIs has changed the starting point for many AI projects, bringing model selection, prompting, and integration into focus alongside model development and training.
 
-Once a model is integrated into an application, a number of architectural questions follow.
+Integrating a model raises a whole set of architectural questions.
 
 A model can generate a convincing answer, produce an image, or write code. But how do we know whether the answer is based on the right information, the image meets its requirements, or the code is maintainable? And how can we operate the application within realistic constraints on security, cost, and performance?
 
@@ -141,7 +141,7 @@ Three questions helped me look at this from an architectural perspective.
 
 ### AI Engineering, ML Engineering, and AI Research
 
-It also helps to distinguish the primary objectives of three related disciplines.
+I find it useful to look at what each of these disciplines aims to achieve.
 
 <figure class="ai-article-figure">
   <a href="{{ '/assets/img/ai-engineering-2026/ai-disciplines.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/ai-disciplines.webp' | relative_url }}" width="1440" height="810" alt="Hand-drawn comparison of AI Research, Machine Learning Engineering and AI Engineering." loading="lazy" decoding="async"></a>
@@ -191,17 +191,17 @@ I would start with a simple retrieval baseline and evaluate the quality of the r
 
 ### Multimodal systems
 
-From my visual computing perspective, one of the most exciting developments in 2026 was the combination of image understanding, generation, and editing with established image processing methods. Google’s [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)&nbsp;<a class="ai-article-citation" href="#ai-engineering-ref-4" aria-label="Reference 4">[4]</a>, introduced on December 8, illustrated the progress towards more controllable image editing, including the ability to target individual objects.
+With my background in visual computing, I was particularly excited by how image understanding, generation, and editing could be combined with established image processing methods. Google’s [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)&nbsp;<a class="ai-article-citation" href="#ai-engineering-ref-4" aria-label="Reference 4">[4]</a>, introduced on December 8, illustrated the progress towards more controllable image editing, including the ability to target individual objects.
 
 Take the example of a generated product image. It may look highly realistic, yet its geometry or material could differ from the referenced product. A usable result may require a combination of reference imagery, segmentation, 3D data, generative models, postprocessing, and quality assessment.
 
-This is where combining suitable methods in a controllable system becomes particularly valuable.
+Combining these methods can give us more control over the final image.
 
 ---
 
 <h2 id="agentic-ai-engineering">3. AI workflows and Agentic AI Engineering</h2>
 
-I also followed the development of more autonomous workflows with interest in 2026. I see Agentic AI Engineering as a specialization within AI Engineering. When a model can request actions, additional engineering questions arise about how to execute and control them reliably.
+Another area I followed closely in 2026 was the development of more autonomous AI workflows. I see Agentic AI Engineering as a specialization within AI Engineering. When a model can request actions, additional engineering questions arise about how to execute and control them reliably.
 
 ### From predefined workflows to the agent loop
 
@@ -254,15 +254,15 @@ My background shaped how I approach evaluation. A meaningful experiment requires
   <figcaption><strong>Figure 6.</strong> Evaluations provide a feedback loop for systematic improvement and regression testing.</figcaption>
 </figure>
 
-In addition to conventional unit and integration tests, I recommend establishing task-specific evaluation datasets and measuring both individual components and end-to-end results.
+In addition to conventional unit and integration tests, one practice I have found particularly valuable is establishing task-specific evaluation datasets and measuring both individual components and end-to-end results.
 
 What we measure depends on the application. For RAG, retrieval relevance, answer correctness, and the extent to which the answer is supported by the retrieved evidence are distinct evaluation criteria. For a multimodal pipeline, visual quality and fidelity to the provided references can be equally important. For a tool-enabled workflow, success criteria should include the outcome of the operation in the target system.
 
-The evaluation strategy should combine deterministic checks, human assessments, and model-based evaluations where appropriate. I also recommend running regression evaluations when changing models, prompts, context sources, or workflow logic.
+The evaluation strategy should combine deterministic checks, human assessments, and model-based evaluations where appropriate. In my experience, regression evaluations are particularly valuable when changing models, prompts, context sources, or workflow logic.
 
 ### Observability, reliability, and cost
 
-One aspect that makes AI systems challenging to operate is that their behavior can change without a change in the application code. Model versions, external APIs, data sources, and user input all contribute to this variability.
+An AI system can behave differently even when the application code hasn't changed. Model versions, external APIs, data sources, and user input all contribute to this variability.
 
 That makes tracing, appropriate logging, and monitoring especially valuable. I would look at quality, latency, error rates, and inference costs together. I would also want to know how the system behaves when an external service becomes unavailable or a model produces an invalid result.
 
@@ -304,7 +304,7 @@ Here are a few areas where I think it pays to be deliberate.
 
 Looking back at 2026, I was fascinated by the pace of technological progress. Many of the central challenges involved familiar engineering questions, including system design, component integration, complexity management, and evaluation against requirements.
 
-My recommendation is to focus on these aspects alongside advances in AI models, combining solid software engineering fundamentals with a research-oriented approach to experimentation and evaluation.
+As AI models continue to advance, I see lasting value in combining solid software engineering fundamentals with a research-oriented approach to experimentation and evaluation.
 
 ---
 
