@@ -230,7 +230,7 @@ My approach would be to introduce agentic capabilities incrementally. The effect
 
 <figure class="ai-article-figure">
   <a href="{{ '/assets/img/ai-engineering-2026/agentic-engineering-roadmap.webp' | relative_url }}"><img src="{{ '/assets/img/ai-engineering-2026/agentic-engineering-roadmap.webp' | relative_url }}" width="1440" height="750" alt="Sketch showing seven complementary learning topics for agentic AI systems, from software foundations through model integration, tools, retrieval, orchestration, evaluation, and production." loading="lazy" decoding="async"></a>
-  <figcaption><strong>Figure 5.</strong> A suggested learning path for agentic systems, adapted from <a href="https://pub.towardsai.net/how-to-become-an-agentic-ai-engineer-the-skills-to-learn-in-the-right-order-48de34202b9f">How to Become an Agentic AI Engineer</a> by Code&future&nbsp;<a class="ai-article-citation" href="#ai-engineering-ref-6" aria-label="Reference 6">[6]</a>. Evaluation and safety should be incorporated from the beginning and refined throughout.</figcaption>
+  <figcaption><strong>Figure 5.</strong> A suggested learning path for agentic systems. Evaluation and safety should be incorporated from the beginning and refined throughout.</figcaption>
 </figure>
 
 For a new application, I would start with a basic single-agent loop and a handful of tools. That keeps state, execution, feedback, and termination explicit. An orchestration framework can then reduce implementation effort in areas such as state management and workflow coordination. Multi-agent architectures can be useful where responsibilities need to be separated, while introducing coordination overhead, additional costs, and further failure modes.
@@ -330,10 +330,6 @@ My recommendation is to focus on these aspects alongside advances in AI models, 
   <li id="ai-engineering-ref-5">
     <span>[5]</span>
     <div>Model Context Protocol: <a href="https://modelcontextprotocol.io/">What is the Model Context Protocol (MCP)?</a>. Official documentation.</div>
-  </li>
-  <li id="ai-engineering-ref-6">
-    <span>[6]</span>
-    <div>Code&amp;future: <a href="https://pub.towardsai.net/how-to-become-an-agentic-ai-engineer-the-skills-to-learn-in-the-right-order-48de34202b9f">How to Become an Agentic AI Engineer: The Skills to Learn, in the Right Order</a>. Towards AI, October 16, 2026.</div>
   </li>
 </ol>
 
