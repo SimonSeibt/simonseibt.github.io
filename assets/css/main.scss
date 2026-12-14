@@ -51,6 +51,14 @@ blockquote {
   text-align: justify;
 }
 
+.about-bio > p:first-child {
+  hyphens: none;
+}
+
+.about-bio .about-nowrap {
+  white-space: nowrap;
+}
+
 .about-intro .about-profile {
   width: min(25%, 200px);
   margin-bottom: 0.5rem;
@@ -147,7 +155,6 @@ blockquote {
     text-wrap: pretty;
   }
 
-  .about-bio .about-nowrap,
   .about-bio .about-paragraph-ending {
     white-space: nowrap;
   }
@@ -169,8 +176,6 @@ blockquote {
 
   .about-profile + .about-bio > p:first-child {
     text-wrap: pretty;
-    hyphens: auto;
-    hyphenate-limit-chars: 10 4 4;
   }
 
   .about-bio > .about-bio-keep-indent {
