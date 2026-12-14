@@ -17,6 +17,94 @@ thumbnail: assets/img/ai-engineering-2026/hero-thumb.webp
     font-size: 1.15rem;
     color: var(--global-text-color-light, var(--global-text-color));
   }
+  .ai-article-listen {
+    min-height: 38px;
+    margin: 0.75rem 0;
+  }
+  .ai-article-listen audio {
+    display: block;
+    width: min(100%, 18rem);
+  }
+  .ai-article-player {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: min(100%, 16rem);
+    padding: 0 0.5rem 0 0.2rem;
+    color: var(--global-text-color);
+    background: var(--global-bg-color, #fff);
+    border: 1px solid var(--global-divider-color, #d7dce4);
+    border-radius: 1.25rem;
+    font-size: 0.78rem;
+  }
+  .ai-article-player[hidden],
+  .ai-article-listen audio[hidden] {
+    display: none;
+  }
+  .ai-article-player button {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .ai-article-player button:hover {
+    background: var(--global-code-bg-color, #f3f4f6);
+  }
+  .ai-article-player--intro {
+    width: fit-content;
+    padding: 0;
+  }
+  .ai-article-player--intro .ai-article-play {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: auto;
+    padding: 0 0.75rem;
+    border-radius: inherit;
+  }
+  .ai-article-player--intro input,
+  .ai-article-player--intro time,
+  .ai-article-player:not(.ai-article-player--intro) .ai-article-play-label {
+    display: none;
+  }
+  .ai-article-player input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--global-theme-color, #333);
+  }
+  .ai-article-player time {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ai-article-player--floating {
+    position: fixed;
+    z-index: 1020;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: min(calc(100vw - 1.5rem), 15rem);
+    box-shadow: 0 2px 10px #0002;
+  }
+  .ai-article-player .ai-article-close {
+    display: none;
+  }
+  .ai-article-player--floating .ai-article-close {
+    display: grid;
+    width: 32px;
+    font-size: 1.15rem;
+  }
+  ::highlight(article-narration) {
+    background-color: #ffe083;
+    color: #242424;
+  }
   .ai-engineering-article hr {
     margin: 2.5rem 0 1.6rem;
     border: 0;
@@ -94,6 +182,31 @@ thumbnail: assets/img/ai-engineering-2026/hero-thumb.webp
 <div class="ai-engineering-article" markdown="1">
 
 <p class="ai-article-deck">A retrospective on what mattered in AI Engineering in 2026.</p>
+
+{% assign ai_audio_path = '/assets/audio/ai-engineering-in-2026.mp3' %}
+{% assign ai_timings_path = '/assets/audio/ai-engineering-in-2026.json' %}
+{% assign ai_audio_file = site.static_files | where: 'path', ai_audio_path | first %}
+{% assign ai_timings_file = site.static_files | where: 'path', ai_timings_path | first %}
+{% if ai_audio_file and ai_timings_file %}
+
+<div class="ai-article-listen">
+  <audio id="ai-article-audio" controls preload="none" aria-label="Listen to this article" data-timestamps="{{ ai_timings_path | relative_url }}">
+    <source src="{{ ai_audio_path | relative_url }}" type="audio/mpeg">
+    <a href="{{ ai_audio_path | relative_url }}">Download the audio (MP3)</a>
+  </audio>
+  <div class="ai-article-player ai-article-player--intro" role="group" aria-label="Article audio" hidden>
+    <button type="button" class="ai-article-play">
+      <i class="fa-solid fa-play" aria-hidden="true"></i>
+      <span class="ai-article-play-label">Listen to this article</span>
+    </button>
+    <input type="range" min="0" max="0" step="0.1" value="0" aria-label="Playback position" disabled>
+    <time aria-label="Elapsed time">0:00</time>
+    <button type="button" class="ai-article-close" aria-label="Close mini-player" title="Close mini-player">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+</div>
+{% endif %}
 
 <figure class="ai-article-hero">
   <img class="img-fluid rounded z-depth-1" data-zoomable src="{{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }}" srcset="{{ '/assets/img/ai-engineering-2026/hero-800.webp' | relative_url }} 800w, {{ '/assets/img/ai-engineering-2026/ai-engineering-hero.webp' | relative_url }} 1672w" sizes="(max-width: 850px) calc(100vw - 30px), 820px"
@@ -337,3 +450,9 @@ As AI models continue to advance, I see lasting value in combining solid softwar
 </ol>
 
 </div>
+
+{% if ai_audio_file and ai_timings_file %}
+
+<script type="module" src="{{ '/assets/js/article-audio.js' | relative_url }}"></script>
+
+{% endif %}

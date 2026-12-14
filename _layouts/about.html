@@ -11,8 +11,9 @@ layout: default
         </header> -->
         <!-- <hr> -->
         <article>
+        <div class="about-intro">
           {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
+          <div class="profile about-profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
             {%- if page.profile.image %}
               {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
 
@@ -48,11 +49,11 @@ layout: default
               {% include figure.html
               path=profile_image_path
               class=profile_image_class
-              alt=page.profile.image
+              alt=page.profile.alt
               cache_bust=true -%}
               {% endif %}
             {% endif -%}
-            {%- if page.profile.more_info %}
+            {%- if page.profile.more_info and page.profile.more_info != blank %}
             <div class="more-info">
               <center>
               {{ page.profile.more_info }}
@@ -60,12 +61,18 @@ layout: default
             <br>
             </div>
             {%- endif %}
+            {%- if page.social %}
+            <div class="about-contact-links" role="group" aria-label="Contact links">
+              {% include social.html %}
+            </div>
+            {%- endif %}
           </div>
           {%- endif %}
 
-          <div class="clearfix"; style="text-align: justify">
+          <div class="about-bio">
             {{ content }}
           </div>
+        </div>
           <hr>
           
           <!-- News -->
@@ -88,7 +95,7 @@ layout: default
           {%- endif %}
 
           <!-- Social -->
-          {%- if page.social %}
+          {%- if page.social and page.profile == nil %}
             <div class="social">
               <div class="contact-icons">
                 {% include social.html %}

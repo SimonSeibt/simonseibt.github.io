@@ -43,12 +43,65 @@ blockquote {
   font-size: 0.9rem;
 }
 
-.profile img {
+.about-intro {
+  display: flow-root;
+}
+
+.about-bio {
+  text-align: justify;
+}
+
+.about-intro .about-profile {
+  width: min(25%, 200px);
+  margin-bottom: 0.5rem;
+}
+
+.about-profile.float-left {
+  margin-right: 1rem;
+}
+
+.about-profile.float-right {
+  margin-left: 1rem;
+}
+
+.about-profile figure {
+  margin: 0;
+}
+
+.about-profile figure,
+.about-contact-links {
+  max-width: 176px;
+}
+
+.about-profile img {
   width: 100%;
-  max-width: 230px;
+  height: auto;
   display: block;
-  margin-left: auto;
-  margin-right: auto;
+  border-radius: 10px;
+}
+
+.about-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.3rem;
+}
+
+.about-contact-links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--global-text-color-light, var(--global-text-color));
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.about-contact-links a:hover,
+.about-contact-links a:focus-visible {
+  color: var(--global-theme-color);
+  background: rgb(0 54 159 / 8%);
 }
 
 .profile-image-swap {
@@ -80,8 +133,58 @@ blockquote {
 
 /* Keep the biography beside the floated profile for its full height. */
 @media (min-width: 576px) {
-  .profile + .clearfix {
+  .about-profile figure,
+  .about-profile .about-contact-links {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-bio {
     display: flow-root;
+  }
+
+  .about-bio p {
+    text-wrap: pretty;
+  }
+
+  .about-bio .about-nowrap,
+  .about-bio .about-paragraph-ending {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-intro .about-profile {
+    width: clamp(80px, 25vw, 118px);
+    margin-bottom: 0.25rem;
+  }
+
+  .about-profile.float-left {
+    margin-right: 0.85rem;
+  }
+
+  .about-profile.float-right {
+    margin-left: 0.85rem;
+  }
+
+  .about-profile + .about-bio > p:first-child {
+    display: flow-root;
+    text-wrap: pretty;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  .about-bio .about-intro-ending {
+    white-space: nowrap;
+    hyphens: none;
+  }
+
+  .about-contact-links {
+    margin-top: 0.15rem;
+  }
+
+  .about-contact-links a {
+    font-size: 0.85rem;
   }
 }
 
@@ -131,9 +234,13 @@ blockquote {
   outline-offset: -2px;
 }
 
+#navbar .navbar-brand.title {
+  font-size: 1.125rem;
+}
+
 @media (max-width: 359px) {
-  #navbar .navbar-brand {
-    font-size: 1rem;
+  #navbar .navbar-brand.title {
+    font-size: 0.9375rem;
     margin-right: 0.5rem;
   }
 }
