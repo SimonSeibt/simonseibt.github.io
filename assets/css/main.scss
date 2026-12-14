@@ -155,7 +155,7 @@ blockquote {
 
 @media (max-width: 575px) {
   .about-intro .about-profile {
-    width: clamp(80px, 25vw, 118px);
+    width: clamp(96px, 30vw, 141.6px);
     margin-bottom: 0.25rem;
   }
 
@@ -168,10 +168,13 @@ blockquote {
   }
 
   .about-profile + .about-bio > p:first-child {
-    display: flow-root;
     text-wrap: pretty;
     hyphens: auto;
     hyphenate-limit-chars: 10 4 4;
+  }
+
+  .about-bio > .about-bio-keep-indent {
+    display: flow-root;
   }
 
   .about-bio .about-intro-ending {
@@ -184,7 +187,7 @@ blockquote {
   }
 
   .about-contact-links a {
-    font-size: 0.85rem;
+    font-size: 1.02rem;
   }
 }
 
