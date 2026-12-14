@@ -172,7 +172,11 @@ blockquote {
   }
 
   .about-profile.float-left {
-    margin-right: calc(0.85rem + var(--about-brand-text-offset, 0px));
+    --about-portrait-end: calc(var(--about-brand-text-width, 7.25rem) + var(--about-brand-text-offset, 0px));
+    /* The visible sketch ends at about 98% of the image width. */
+    --about-portrait-width: calc(var(--about-portrait-end) / 0.98);
+    width: var(--about-portrait-width);
+    margin-right: calc(0.85rem + 0.75 * var(--about-brand-text-offset, 0px) + var(--about-portrait-end) - var(--about-portrait-width));
   }
 
   .about-profile.float-right {
