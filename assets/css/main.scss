@@ -1047,8 +1047,12 @@ footer.sticky-bottom {
   color: #fff;
   padding: 9px 0 8px;
   font-size: 0.75rem;
+}
+
+footer .footer-legal {
+  color: #a0a0a0;
 
   a {
-    color: #fff;
+    color: inherit;
   }
 }
