@@ -838,6 +838,7 @@ html[data-theme="dark"] .updates-feed {
   margin-bottom: 0;
 
   .blog-post-card {
+    position: relative;
     display: block;
     padding-block: 1.5rem;
     font-size: 0.875rem;
@@ -853,6 +854,18 @@ html[data-theme="dark"] .updates-feed {
 
   a.post-title {
     color: var(--global-theme-color);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible::after {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
   }
 
   .post-meta,
@@ -861,6 +874,8 @@ html[data-theme="dark"] .updates-feed {
   }
 
   .post-tags a {
+    position: relative;
+    z-index: 2;
     display: inline-block;
     white-space: nowrap;
   }
