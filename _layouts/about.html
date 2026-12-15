@@ -80,14 +80,14 @@ layout: default
           
           <!-- News -->
             {% if page.news and site.announcements.enabled -%}
-              <b><h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">News</a></h2></b>
+              <h2 class="about-feed-heading"><a href="{{ '/news/' | relative_url }}" style="color: inherit;">News</a></h2>
               {%- include news.html limit=true %}
             {%- endif %}
           <hr>
 
           <!-- Latest posts -->
             {% if page.latest_posts -%}
-            <b><h2>Posts</h2></b>
+              <h2 class="about-feed-heading" id="latest-posts-heading">Latest Posts</h2>
               {%- include latest_posts.html %}
             {%- endif %}
 

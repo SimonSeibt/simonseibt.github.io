@@ -13,7 +13,6 @@
           class="navbar-icon-link{% if page.url == '/' %} active{% endif %}"
           href="{{ '/' | relative_url }}"
           aria-label="About"
-          title="About"
           {% if page.url == '/' %}
             aria-current="page"
           {% endif %}
@@ -23,10 +22,21 @@
           </svg>
         </a>
         <a
+          class="navbar-icon-link{% if page.url contains '/blog/' %} active{% endif %}"
+          href="{{ '/blog/' | relative_url }}"
+          aria-label="Blog"
+          {% if page.url == '/blog/' or page.url == '/blog/index.html' %}
+            aria-current="page"
+          {% endif %}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.3 19.7a9 9 0 1 1 4.1-1.6l2.7 4.2zM8 7.5h8M7 11h10M8 14.5h8"/>
+          </svg>
+        </a>
+        <a
           class="navbar-icon-link{% if page.url contains '/publications/' %} active{% endif %}"
           href="{{ '/publications/' | relative_url }}"
           aria-label="Publications"
-          title="Publications"
           {% if page.url contains '/publications/' %}
             aria-current="page"
           {% endif %}
@@ -39,7 +49,6 @@
           class="navbar-icon-link{% if page.url contains '/teaching/' %} active{% endif %}"
           href="{{ '/teaching/' | relative_url }}"
           aria-label="Teaching"
-          title="Teaching"
           {% if page.url contains '/teaching/' %}
             aria-current="page"
           {% endif %}
@@ -156,5 +165,6 @@
         <span class="progress-bar"></span>
       </div>
     </progress>
+    <script type="module" src="{{ '/assets/js/scroll-progress-color.js' | relative_url }}"></script>
   {% endif %}
 </header>

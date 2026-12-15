@@ -3,7 +3,7 @@
   <div
     class="updates-feed updates-feed--posts{% if site.latest_posts.scrollable and site.posts.size > 3 %} updates-feed--scrollable{% endif %}"
     role="region"
-    aria-label="Posts"
+    aria-labelledby="latest-posts-heading"
     {% if site.latest_posts.scrollable and site.posts.size > 3 %}
       tabindex="0"
     {% endif %}
