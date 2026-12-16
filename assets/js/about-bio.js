@@ -3,10 +3,10 @@ const firstParagraph = document.querySelector(".about-bio > p:first-child");
 
 if (profile && firstParagraph) {
   const mobile = matchMedia("(max-width: 575px)");
-  const narrow = matchMedia("(width < 390px)");
   const brand = document.querySelector("#navbar .navbar-brand.title");
   const brandText = document.createRange();
   const indentClass = "about-bio-keep-indent";
+  const phrases = [...firstParagraph.querySelectorAll("[data-keep-together]")];
 
   function keepSingleTrailingLine() {
     firstParagraph.classList.remove(indentClass);
@@ -44,12 +44,41 @@ if (profile && firstParagraph) {
     return largest;
   }
 
+  function setKeptPhrases(kept = []) {
+    for (const phrase of phrases) {
+      phrase.dataset.keepTogether = kept.includes(phrase) ? "true" : "";
+    }
+    if (mobile.matches) keepSingleTrailingLine();
+  }
+
+  function chooseWrap(maximumGap) {
+    const lineHeight = parseFloat(getComputedStyle(firstParagraph).lineHeight);
+    const phraseOptions = [phrases, ...phrases.map((phrase) => [phrase]), []];
+    let best = { mode: "", kept: [], score: Infinity };
+    // Let phrases wrap at word boundaries before adding syllable breaks.
+    for (const mode of ["", "manual", "limited", "auto"]) {
+      firstParagraph.dataset.hyphenation = mode;
+      setKeptPhrases();
+      const baseHeight = firstParagraph.getBoundingClientRect().height;
+      for (const kept of phraseOptions) {
+        setKeptPhrases(kept);
+        if (firstParagraph.scrollWidth > firstParagraph.clientWidth) continue;
+
+        const extraLines = Math.round((firstParagraph.getBoundingClientRect().height - baseHeight) / lineHeight);
+        const score = largestWordGap() + Math.max(0, extraLines - 1) * 2;
+        if (score <= maximumGap) return;
+        if (score + 2 < best.score) best = { mode, kept, score };
+      }
+    }
+    firstParagraph.dataset.hyphenation = best.mode;
+    setKeptPhrases(best.kept);
+  }
+
   function updateWrap() {
     firstParagraph.classList.remove(indentClass);
     delete firstParagraph.dataset.hyphenation;
-    if (!mobile.matches) return;
 
-    if (brand) {
+    if (mobile.matches && brand) {
       brandText.selectNodeContents(brand);
       const { left, width } = brandText.getBoundingClientRect();
       if (width > 0) {
@@ -59,29 +88,7 @@ if (profile && firstParagraph) {
       }
     }
 
-    keepSingleTrailingLine();
-    if (!narrow.matches) return;
-
-    const fontSize = parseFloat(getComputedStyle(firstParagraph).fontSize);
-    const maximumGap = fontSize * 2;
-    let bestGap = largestWordGap();
-    if (bestGap <= maximumGap) return;
-
-    let bestMode;
-    for (const mode of ["limited", "auto"]) {
-      if (bestGap <= maximumGap) break;
-      firstParagraph.dataset.hyphenation = mode;
-      keepSingleTrailingLine();
-      const gap = largestWordGap();
-      // Keep fewer breaks when allowing more barely changes the longest gap.
-      if (gap + 2 < bestGap) {
-        bestGap = gap;
-        bestMode = mode;
-      }
-    }
-    if (bestMode) firstParagraph.dataset.hyphenation = bestMode;
-    else delete firstParagraph.dataset.hyphenation;
-    keepSingleTrailingLine();
+    chooseWrap(parseFloat(getComputedStyle(firstParagraph).fontSize) * 1.125);
   }
 
   const observer = new ResizeObserver(updateWrap);

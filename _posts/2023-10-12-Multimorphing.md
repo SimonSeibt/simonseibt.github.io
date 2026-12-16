@@ -2,7 +2,7 @@
 layout: post
 title: Multimorphing (Paper@CGI2023)
 date: 2023-12-21 10:10:00-0400
-description: Project overview
+description: Efficient real-time rendering of open 3D and VR environments from a sparse set of images using our "multimorphing" approach.
 tags: ComputerGraphics 3D-RealTimeRendering ImageBasedRendering ImageMorphing VirtualRealtiy
 categories:
 giscus_comments: false

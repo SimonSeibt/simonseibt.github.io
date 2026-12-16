@@ -56,6 +56,11 @@ blockquote {
   hyphens: none;
 }
 
+.about-bio [data-keep-together="true"] {
+  white-space: nowrap;
+  hyphens: none;
+}
+
 .about-intro .about-profile {
   width: min(25%, 200px);
   margin-bottom: 0.5rem;
@@ -202,20 +207,17 @@ blockquote {
   }
 }
 
-@media (width < 390px) {
-  .about-bio > p[data-hyphenation] {
-    hyphens: auto;
-  }
-
-  .about-bio > p[data-hyphenation="limited"] {
-    hyphenate-limit-chars: 8 3 3;
-  }
+.about-bio > p[data-hyphenation="manual"] {
+  hyphens: manual;
 }
 
-@media (min-width: 390px) and (max-width: 400px) {
-  .about-bio > p:first-child {
-    hyphens: manual;
-  }
+.about-bio > p[data-hyphenation="limited"],
+.about-bio > p[data-hyphenation="auto"] {
+  hyphens: auto;
+}
+
+.about-bio > p[data-hyphenation="limited"] {
+  hyphenate-limit-chars: 8 3 3;
 }
 
 /* Use the same icon navigation on desktop and mobile. */

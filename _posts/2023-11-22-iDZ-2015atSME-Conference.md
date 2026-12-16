@@ -2,7 +2,7 @@
 layout: post
 title: iDZ-2025 @ BMBF SME-Conference
 date: 2023-11-19 10:30:00-0400
-description: Information
+description: Innomatik AG presents early results from the iDZ-2025 digital twin research project at the BMBF SME Conference in Berlin.
 tags: KMU Digitalization Networking Industry4.0 DigitalTwins
 categories:
 giscus_comments: false
