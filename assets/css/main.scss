@@ -157,6 +157,10 @@ blockquote {
     text-wrap: pretty;
   }
 
+  .about-bio > p:first-child {
+    text-wrap: wrap;
+  }
+
   .about-bio .about-paragraph-ending {
     white-space: nowrap;
   }
@@ -205,19 +209,19 @@ blockquote {
   .about-contact-links a {
     font-size: calc(1.02rem + 1px);
   }
-}
 
-.about-bio > p[data-hyphenation="manual"] {
-  hyphens: manual;
-}
+  .about-bio > p[data-hyphenation="manual"] {
+    hyphens: manual;
+  }
 
-.about-bio > p[data-hyphenation="limited"],
-.about-bio > p[data-hyphenation="auto"] {
-  hyphens: auto;
-}
+  .about-bio > p[data-hyphenation="limited"],
+  .about-bio > p[data-hyphenation="auto"] {
+    hyphens: auto;
+  }
 
-.about-bio > p[data-hyphenation="limited"] {
-  hyphenate-limit-chars: 8 3 3;
+  .about-bio > p[data-hyphenation="limited"] {
+    hyphenate-limit-chars: 8 3 3;
+  }
 }
 
 /* Use the same icon navigation on desktop and mobile. */
