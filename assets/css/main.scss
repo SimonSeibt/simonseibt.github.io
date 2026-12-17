@@ -65,9 +65,8 @@ blockquote {
   min-height: 31.68px;
   margin: 0 auto 0.5rem;
   padding: 0 1.125rem;
-  border: 1px solid var(--update-border);
-  border-radius: 999px;
-  background: var(--update-surface);
+  border: 0;
+  background: transparent;
   color: var(--global-text-color);
   font: inherit;
   font-size: 0.875rem;
@@ -94,7 +93,7 @@ blockquote {
 
 .about-bio-toggle:hover,
 .about-bio-toggle:active {
-  border-color: color-mix(in srgb, currentColor 25%, var(--update-border));
+  text-decoration: underline;
 }
 
 .about-bio-toggle:focus-visible {
@@ -249,7 +248,8 @@ html:not([data-theme="dark"]) #navbar {
   --navbar-surface: #fafafa;
 }
 
-html:not([data-theme="dark"]) #navbar .navbar-brand.title {
+html:not([data-theme="dark"]) #navbar .navbar-brand.title,
+html:not([data-theme="dark"]) .about-bio-toggle {
   color: #6b6b6b;
 }
 
@@ -656,13 +656,9 @@ html[data-theme="dark"] .publications ol.bibliography li {
   font-size: calc(var(--site-title-font-size) * 1.25);
 }
 
-.about-bio-toggle,
 .updates-feed {
   --update-surface: #f3f4f6;
   --update-border: #e3e6eb;
-}
-
-.updates-feed {
   --update-muted: #606977;
   --update-date-surface: #fff;
   margin: 1.25rem 0 2rem;
@@ -874,7 +870,6 @@ html[data-theme="dark"] .publications ol.bibliography li {
   outline-offset: 3px;
 }
 
-html[data-theme="dark"] .about-bio-toggle,
 html[data-theme="dark"] .updates-feed {
   --global-theme-color: #9bbcff;
   --global-hover-color: #9bbcff;
