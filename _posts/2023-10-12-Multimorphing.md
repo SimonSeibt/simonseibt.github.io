@@ -104,12 +104,13 @@ table, td, th {
     <div class="col-sm mt-3 mt-md-0">
         <div class="text-center">
             <div class="demo-video-frame"><iframe src="https://drive.google.com/file/d/1LG285RLLhN38rdHwgO7iRVRge7rSgRm-/preview" title="Multimorphing demo" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe></div>
+        <p class="mt-2"><small><a href="https://drive.google.com/file/d/1LG285RLLhN38rdHwgO7iRVRge7rSgRm-/view" target="_blank" rel="noopener noreferrer">Open video in Google Drive</a></small></p>
         </div>
     </div>
 </div>
 <br>
 <center><h5><b>Visual comparisons</b></h5></center>
-<div class="row mt-3">
+<div class="row mt-3 post-comparison-gallery">
     <div class="col-sm mt-3 mt-md-0">
     <div class="text-center">
         <center><p><b>Spixelwarp [1]</b></p></center>

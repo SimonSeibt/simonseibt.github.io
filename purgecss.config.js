@@ -3,8 +3,6 @@ module.exports = {
   css: ["_site/assets/css/*.css"],
   output: "_site/assets/css/",
   skippedContentGlobs: ["_site/assets/**/*.html"],
-  // The About script sets these attributes and their values at runtime.
-  dynamicAttributes: ["data-hyphenation", "data-keep-together"],
   safelist: [
     "collapse",
     "collapsing",
