@@ -1,0 +1,1 @@
+document.querySelectorAll(".demo-video-frame").forEach(e=>{function o(){const o=e.getBoundingClientRect().width;o&&(e.style.setProperty("--demo-video-scale",o/854),e.classList.add("demo-video-frame--scaled"))}new ResizeObserver(o).observe(e),o()});
