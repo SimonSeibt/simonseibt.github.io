@@ -104,7 +104,6 @@ table, td, th {
     <div class="col-sm mt-3 mt-md-0">
         <div class="text-center">
             <div class="demo-video-frame"><iframe src="https://drive.google.com/file/d/1LG285RLLhN38rdHwgO7iRVRge7rSgRm-/preview" title="Multimorphing demo" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe></div>
-        <p class="mt-2"><small><a href="https://drive.google.com/file/d/1LG285RLLhN38rdHwgO7iRVRge7rSgRm-/view" target="_blank" rel="noopener noreferrer">Open video in Google Drive</a></small></p>
         </div>
     </div>
 </div>
@@ -175,3 +174,5 @@ References
 | [2] | Penner E, Zhang L. Soft 3D reconstruction for view synthesis. ACM Transactions on Graphics. 2017 November; 36:1–11.|
 | [3] | Müller T, Evans A, Schied C, Keller A. Instant neural graphics primitives with a multiresolution hash encoding. ACM Transactions on Graphics. 2022 July; 41:1–15.|
 | [4] | Tancik M, Weber E,Ng E, Li R, Yi B, Wang T, Kristoffersen A, Austin J, Salahi K, Ahuja A, Mcallister D, Kerr J, Kanazawa A. Nerfstudio: A Modular Framework for Neural Radiance Field Development. ACM Transactions on Graphics. 2021; 40:1–18.|
+
+<script src="{{ '/assets/js/demo-videos.js' | relative_url | bust_file_cache }}" defer></script>

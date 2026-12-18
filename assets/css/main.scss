@@ -466,8 +466,7 @@ html[data-theme="dark"] .navbar-icons {
   width: 100%;
   max-width: 640px;
   aspect-ratio: 16 / 9;
-  /* Drive's playback controls are clipped in shorter mobile viewports. */
-  min-height: 360px;
+  overflow: hidden;
   margin: 0 auto;
 }
 
@@ -478,6 +477,14 @@ html[data-theme="dark"] .navbar-icons {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* Give Drive enough internal space for its mobile controls, then scale the whole frame. */
+.demo-video-frame--scaled iframe {
+  width: 854px;
+  height: 480px;
+  transform: scale(var(--demo-video-scale));
+  transform-origin: top left;
 }
 
 .publications .title {
