@@ -461,30 +461,73 @@ html[data-theme="dark"] .navbar-icons {
   background: #fff;
 }
 
-.demo-video-frame {
-  position: relative;
+.demo-video {
+  display: block;
   width: 100%;
   max-width: 640px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+  height: auto;
   margin: 0 auto;
 }
 
-.demo-video-frame iframe {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
+.demo-video-player {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-/* Give Drive enough internal space for its mobile controls, then scale the whole frame. */
-.demo-video-frame--scaled iframe {
-  width: 854px;
-  height: 480px;
-  transform: scale(var(--demo-video-scale));
-  transform-origin: top left;
+.demo-video-player .demo-video {
+  max-width: 100%;
+}
+
+.demo-video-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #000;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: #000;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.demo-video-controls button {
+  flex: 0 0 3.5rem;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-video-controls button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.demo-video-controls button:focus-visible,
+.demo-video-controls input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.demo-video-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  accent-color: currentColor;
+  cursor: pointer;
+}
+
+.demo-video-time {
+  color: inherit;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .publications .title {

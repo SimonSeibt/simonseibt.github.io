@@ -215,7 +215,9 @@ thumbnail: assets/img/ai-engineering-2026/hero-thumb.webp
   <figcaption><span class='ai-article-image-credit'>Generated with GPT Image 2.6</span></figcaption>
 </figure>
 
-2026 was an exceptionally exciting year for AI Engineering. What surprised me most was the pace. Some developments I had expected to take years unfolded within months. AI-assisted development and multimodal models advanced rapidly, and AI capabilities became increasingly accessible through existing software ecosystems.
+2026 was an exceptionally exciting year for AI Engineering. What surprised me most was the pace. Some developments I had expected to take years unfolded within months.
+
+I was particularly impressed by the progress in AI-assisted software development and multimodal AI. Coding agents became increasingly capable of handling complex, long-running tasks, while advances in image generation and editing offered greater precision, consistency, and creative control.
 
 The question I kept coming back to was how to turn those new model capabilities into reliable applications.
 

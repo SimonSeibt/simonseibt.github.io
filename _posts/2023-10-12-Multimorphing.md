@@ -102,11 +102,26 @@ table, td, th {
 <center><h5><b>Demo Video</b></h5></center>
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
-        <div class="text-center">
-            <div class="demo-video-frame"><iframe src="https://drive.google.com/file/d/1LG285RLLhN38rdHwgO7iRVRge7rSgRm-/preview" title="Multimorphing demo" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe></div>
+        <div class="demo-video-player text-center">
+            <video
+                class="demo-video"
+                aria-label="Multimorphing demo"
+                width="640" height="360"
+                controls controlslist="nofullscreen nodownload" playsinline preload="none"
+                poster="{{ '/assets/img/multimorphing/multimorphing_demo-poster.jpg' | relative_url }}"
+            >
+                <source src="{{ '/assets/video/multimorphing_demo.mp4' | relative_url }}" type="video/mp4">
+            </video>
+            <div class="demo-video-controls" role="group" aria-label="Multimorphing video controls" hidden>
+                <button type="button">Play</button>
+                <input type="range" min="0" max="0" value="0" step="0.1" aria-label="Playback position" disabled>
+                <span class="demo-video-time" aria-hidden="true">0:00 / –:––</span>
+            </div>
+            <p class="demo-video-status" role="status" hidden></p>
         </div>
     </div>
 </div>
+<script src="{{ '/assets/js/inline-demo-player.js' | relative_url | bust_file_cache }}" defer></script>
 <br>
 <center><h5><b>Visual comparisons</b></h5></center>
 <div class="row mt-3 post-comparison-gallery">
@@ -174,5 +189,3 @@ References
 | [2] | Penner E, Zhang L. Soft 3D reconstruction for view synthesis. ACM Transactions on Graphics. 2017 November; 36:1–11.|
 | [3] | Müller T, Evans A, Schied C, Keller A. Instant neural graphics primitives with a multiresolution hash encoding. ACM Transactions on Graphics. 2022 July; 41:1–15.|
 | [4] | Tancik M, Weber E,Ng E, Li R, Yi B, Wang T, Kristoffersen A, Austin J, Salahi K, Ahuja A, Mcallister D, Kerr J, Kanazawa A. Nerfstudio: A Modular Framework for Neural Radiance Field Development. ACM Transactions on Graphics. 2021; 40:1–18.|
-
-<script src="{{ '/assets/js/demo-videos.js' | relative_url | bust_file_cache }}" defer></script>
