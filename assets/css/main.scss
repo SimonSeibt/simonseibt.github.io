@@ -418,6 +418,24 @@ html[data-theme="dark"] .navbar-icons {
   overflow-wrap: anywhere;
 }
 
+.post-content .post-references {
+  width: 100%;
+  table-layout: auto;
+}
+
+.post-content .post-references td:first-child {
+  width: 1%;
+  padding-right: 0.75rem;
+  vertical-align: top;
+}
+
+.post-content .post-references td:first-child,
+.post-content .ai-article-references > li > span:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 @media (max-width: 767px) {
   .post-content .post-comparison-gallery {
     display: grid;
