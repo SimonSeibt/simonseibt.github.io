@@ -209,7 +209,7 @@ blockquote {
 
   .about-intro .about-profile {
     width: var(--about-brand-text-width, 7.25rem);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0;
   }
 
   .about-profile figure,
@@ -221,8 +221,17 @@ blockquote {
     --about-portrait-end: calc(var(--about-brand-text-width, 7.25rem) + var(--about-brand-text-offset, 0px));
     /* The visible sketch ends at about 98% of the image width. */
     --about-portrait-width: calc(var(--about-portrait-end) / 0.98);
-    width: var(--about-portrait-width);
-    margin-right: calc(0.85rem + 0.75 * var(--about-brand-text-offset, 0px) + var(--about-portrait-end) - var(--about-portrait-width));
+    --about-profile-gap: calc(0.85rem + 0.75 * var(--about-brand-text-offset, 0px) + var(--about-portrait-end) - var(--about-portrait-width));
+    /* Reserve a narrower introduction column without enlarging the portrait. */
+    width: max(var(--about-portrait-width), calc(100% - 12rem - var(--about-profile-gap)));
+    margin-right: var(--about-profile-gap);
+  }
+
+  .about-profile.float-left figure,
+  .about-profile.float-left .about-contact-links {
+    max-width: var(--about-portrait-width);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .about-profile.float-right {
@@ -230,10 +239,15 @@ blockquote {
   }
 
   .about-contact-links {
-    margin-top: 0.15rem;
+    margin-top: 0;
+
+    @media (min-width: 360px) {
+      margin-top: 0.25rem;
+    }
   }
 
   .about-contact-links a {
+    height: 28px;
     font-size: calc(1.02rem + 1px);
   }
 }
