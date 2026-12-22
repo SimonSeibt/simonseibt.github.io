@@ -1,0 +1,1 @@
+document.addEventListener("medium-zoom:open",t=>{if(!t.target.matches(".publications img[data-zoomable]"))return;let e=null;if(matchMedia("(min-width: 576px)").matches){const{clientWidth:t,clientHeight:i}=document.documentElement;e={width:t,height:i,left:.125*t,right:.125*t,top:.125*i,bottom:.125*i}}t.detail.zoom.update({container:e})},!0);
