@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1650" height="944" viewBox="0 0 1650 944" role="img" aria-labelledby="title description">
+  <title id="title">3D modeling of selected assets, security zones and conduits</title>
+  <desc id="description">An access control on the door of an instrumentation and control room is linked to its object in the room hierarchy and to the physical entry control in ISO/IEC 27002.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #25394b; font-size: 19px; text-anchor: middle; }
+    .line { stroke: #536979; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    .node { fill: #f0f3f6; stroke: #889aa9; stroke-width: 2; }
+    .door { fill: #d3e8d9; stroke: #5a8875; stroke-width: 2; }
+    .accent { stroke: #c25b4e; stroke-width: 4; fill: none; }
+    .standard text { text-anchor: start; font-size: 24px; }
+    .standard .heading { font-size: 27px; font-weight: bold; }
+  </style>
+  <defs>
+    <g id="cabinet" class="line">
+      <path d="M0 22 22 0H155L133 22Z" fill="#dbe3e9"/>
+      <path d="M133 22 155 0V270L133 292Z" fill="#bac8d2"/>
+      <rect y="22" width="133" height="270" fill="#e1e8ed"/>
+      <rect x="7" y="30" width="119" height="254" rx="2" fill="#f7f9fa"/>
+      <path d="M66.5 30V284M18 45H54M18 53H54M79 45H115M79 53H115" stroke="#93a5b2"/>
+      <path d="M48 161H57V169M85 161H76V169" stroke-width="5"/>
+      <circle cx="57" cy="179" r="3.5"/><circle cx="76" cy="179" r="3.5"/>
+    </g>
+    <g id="keyrow" fill="#a5c7e1">
+      <rect width="9" height="8" rx="1"/><rect x="12" width="9" height="8" rx="1"/><rect x="24" width="9" height="8" rx="1"/>
+    </g>
+    <marker id="arrow" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto">
+      <path d="M0 0 5 2.5 0 5Z" fill="#c25b4e"/>
+    </marker>
+  </defs>
+  <rect width="1650" height="944" fill="white"/>
+
+  <!-- Physical room and the access control on its door. -->
+  <g class="line" stroke="#8495a4">
+    <path d="M40 476 148 368H785L677 476Z" fill="#f1f5f7"/>
+    <path d="M40 155 148 47H785L677 155Z" fill="#f8fafb"/>
+    <path d="M148 47V368M40 155V476M785 47V368M677 155V476"/>
+  </g>
+  <use xlink:href="#cabinet" x="155" y="103"/>
+  <use xlink:href="#cabinet" x="326" y="103"/>
+  <use xlink:href="#cabinet" x="497" y="103"/>
+  <rect x="419" y="196" width="136" height="280" rx="2" class="door"/>
+  <path d="M429 476V206H545V476" fill="none" stroke="#90b5a2" stroke-width="2"/>
+  <rect x="490" y="266" width="49" height="63" rx="4" fill="#324956"/>
+  <rect x="498" y="274" width="33" height="10" rx="1" fill="#c9e6d5"/>
+  <use xlink:href="#keyrow" x="498" y="289"/>
+  <use xlink:href="#keyrow" x="498" y="300"/>
+  <use xlink:href="#keyrow" x="498" y="311"/>
+  <path d="M513 340H534V355" fill="none" stroke="#324956" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Logical hierarchy of the same room. -->
+  <path class="line" d="M1210 125V195M888 195V160H1532V195M1049 160V195M1371 160V195M1532 259V279M1342 321V279M1152 321V279H1532V321"/>
+  <g stroke-dasharray="7 4">
+    <rect x="1137" y="53" width="146" height="72" rx="7" fill="#d8e9f7" stroke="#507fa6" stroke-width="2"/>
+    <rect x="976" y="195" width="146" height="64" rx="7" class="node"/>
+    <rect x="1137" y="195" width="146" height="64" rx="7" class="node"/>
+    <rect x="1298" y="195" width="146" height="64" rx="7" class="node"/>
+    <rect x="1459" y="195" width="146" height="64" rx="7" class="door"/>
+  </g>
+  <rect x="815" y="195" width="146" height="64" rx="7" fill="white" stroke="#889aa9" stroke-width="2"/>
+  <text x="1210" y="84" font-weight="bold">I&amp;C room</text>
+  <text x="1210" y="107">&lt;root&gt;</text>
+  <text x="888" y="234">Room object</text>
+  <text x="1049" y="234">Cabinet 1</text>
+  <text x="1210" y="234">Cabinet 2</text>
+  <text x="1371" y="234">Cabinet 3</text>
+  <text x="1532" y="234">Door</text>
+  <rect x="1079" y="321" width="146" height="68" rx="7" class="door"/>
+  <rect x="1265" y="321" width="154" height="68" rx="7" class="door"/>
+  <rect x="1459" y="321" width="146" height="68" rx="7" class="door"/>
+  <text x="1152" y="350">Door handle<tspan x="1152" dy="23">object</tspan></text>
+  <text x="1342" y="350" font-weight="bold">Access control<tspan x="1342" dy="23">object</tspan></text>
+  <text x="1532" y="362">Door object</text>
+
+  <!-- The control is linked to both the physical and logical representations. -->
+  <g class="accent">
+    <circle cx="515" cy="304" r="65"/>
+    <ellipse cx="1342" cy="355" rx="102" ry="64"/>
+    <path d="M791 533 566 346M1147 533 1298 413" marker-end="url(#arrow)"/>
+    <path d="M969 613V659"/>
+  </g>
+  <rect x="791" y="453" width="356" height="160" rx="10" fill="#f1f5f8" stroke="#8ca0af" stroke-width="2.5"/>
+  <text x="969" y="508" font-weight="bold" style="font-size:38px">ASC</text>
+  <text x="969" y="567" style="font-size:29px;font-family:monospace">
+    <tspan fill="#476987">&lt;/&gt; XML</tspan> / <tspan fill="#476987">{JSON}</tspan>
+  </text>
+  <g class="standard">
+    <rect x="490" y="659" width="958" height="249" rx="10" fill="#f9fafb" stroke="#91a2ae" stroke-width="2"/>
+    <path d="M491 718V670Q491 660 501 660H1437Q1447 660 1447 670V718Z" fill="#e7eef4"/>
+    <text class="heading" x="516" y="699">ISO/IEC 27002:2013</text>
+    <text class="heading" x="516" y="760">11.1.2 Physical Entry Controls</text>
+    <text x="516" y="800">b) Access to areas where confidential information is processed or stored
+      <tspan x="516" dy="29">should be restricted to authorized individuals only by implementing</tspan>
+      <tspan x="516" dy="29">appropriate access controls, e.g. by implementing a two-factor authentication</tspan>
+      <tspan x="516" dy="29">mechanism such as an access card and secret PIN.</tspan>
+    </text>
+  </g>
+</svg>

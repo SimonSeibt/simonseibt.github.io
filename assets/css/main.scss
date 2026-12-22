@@ -183,6 +183,10 @@ blockquote {
 
 /* Keep the biography beside the floated profile for its full height. */
 @media (min-width: 576px) {
+  .about-profile figure {
+    max-width: 160px;
+  }
+
   .about-profile figure,
   .about-profile .about-contact-links {
     margin-left: auto;
@@ -268,7 +272,7 @@ html:not([data-theme="dark"]) .about-bio-toggle {
 }
 
 #progress {
-  height: 1.5px;
+  height: 1.75px;
   --scroll-progress-yellow: 0;
   --scroll-progress-color: hsl(
     var(--scroll-progress-hue, 252) calc(68% + 30% * var(--scroll-progress-yellow))
