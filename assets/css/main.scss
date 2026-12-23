@@ -45,7 +45,111 @@ blockquote {
 }
 
 .about-intro {
+  --about-profile-width: min(25%, 200px);
   display: flow-root;
+  position: relative;
+}
+
+.mini-simon {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .mini-simon:not([hidden]) {
+    display: block;
+    position: absolute;
+    left: calc(var(--about-profile-width) / 2);
+    transform: translateX(-50%);
+    bottom: -0.5rem;
+    /* Leave room for the plant, character and desk on narrow tablets. */
+    width: max(136px, calc(var(--about-profile-width) * 0.9));
+    user-select: none;
+  }
+
+  .mini-simon canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mini-simon button {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+  }
+
+  .mini-simon button:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 1px;
+  }
+
+  .mini-simon-plant,
+  .mini-simon-laptop {
+    bottom: 0;
+    cursor: pointer;
+  }
+
+  .mini-simon-plant {
+    left: 0;
+    width: 28px;
+    height: 32px;
+  }
+
+  .mini-simon-laptop {
+    right: 3px;
+    width: 36px;
+    height: 45px;
+  }
+
+  .mini-simon-plant:hover,
+  .mini-simon-laptop:hover {
+    background: rgba(130, 130, 135, 0.1);
+  }
+
+  .mini-simon-actor {
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 66px;
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+
+  .mini-simon-actor:active {
+    cursor: grabbing;
+  }
+
+  .mini-simon-motion {
+    top: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+    color: var(--global-text-color-light);
+    opacity: 0;
+    cursor: pointer;
+    pointer-events: none;
+  }
+
+  .mini-simon:hover .mini-simon-motion,
+  .mini-simon:focus-within .mini-simon-motion,
+  .mini-simon-motion[data-paused] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (hover: none) {
+    .mini-simon-motion {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  html[data-theme="dark"] .mini-simon canvas {
+    filter: invert(1);
+  }
 }
 
 .about-bio {
@@ -102,7 +206,7 @@ blockquote {
 }
 
 .about-intro .about-profile {
-  width: min(25%, 200px);
+  width: var(--about-profile-width);
   margin-bottom: 0.5rem;
 }
 
@@ -131,10 +235,16 @@ blockquote {
 }
 
 .about-contact-links {
+  --contact-icon-color: #5a5d63;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   margin-top: 0.3rem;
+}
+
+html[data-theme="dark"] .about-contact-links {
+  /* Match the inverted Mini Simon canvas. */
+  --contact-icon-color: #a5a29c;
 }
 
 .about-contact-links a {
@@ -143,7 +253,7 @@ blockquote {
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  color: var(--global-text-color-light, var(--global-text-color));
+  color: var(--contact-icon-color);
   font-size: calc(0.95rem + 3px);
   text-decoration: none;
 }
