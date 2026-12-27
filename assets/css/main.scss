@@ -122,6 +122,28 @@ blockquote {
     cursor: grabbing;
   }
 
+  .mini-simon[data-riding] .mini-simon-actor {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(100%, 210px);
+    cursor: pointer;
+  }
+
+  .mini-simon-exit {
+    top: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+  }
+
+  .mini-simon[data-riding] .mini-simon-motion {
+    right: 26px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .mini-simon-motion {
     top: 0;
     right: 0;
@@ -234,6 +256,12 @@ blockquote {
   border-radius: 10px;
 }
 
+.about-profile img.profile-image-circular {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 .about-contact-links {
   --contact-icon-color: #5a5d63;
   display: flex;
@@ -294,7 +322,7 @@ html[data-theme="dark"] .about-contact-links {
 /* Keep the biography beside the floated profile for its full height. */
 @media (min-width: 576px) {
   .about-profile figure {
-    max-width: 160px;
+    max-width: 184px;
   }
 
   .about-profile figure,

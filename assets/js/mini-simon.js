@@ -8,6 +8,11 @@
   if (!ctx || !ctx.roundRect) return;
   const actor = room.querySelector(".mini-simon-actor");
   const motion = room.querySelector(".mini-simon-motion");
+  const plant = room.querySelector(".mini-simon-plant");
+  const laptop = room.querySelector(".mini-simon-laptop");
+  const exitRide = room.querySelector(".mini-simon-exit");
+  const status = room.querySelector(".mini-simon-status");
+  const greeting = actor.getAttribute("aria-label");
   const profile = room.parentElement.querySelector(".about-profile");
   const desktop = matchMedia("(min-width: 576px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -129,7 +134,47 @@
     ctx.restore();
   }
 
-  function studio(seated, mug) {
+  // A three-ball cascade. Throw from the inside, catch on the outside
+  // and dip the wrist before releasing the same ball three beats later.
+  function juggle(p, t, f) {
+    const beat = (t - 0.6) / 0.36;
+    const flight = 2.55;
+    const inside = 18,
+      outside = 27,
+      handY = -12;
+    const hand = (side, delay) => {
+      const phase = (beat - delay + 4) % 2;
+      const catchBall = phase > flight - 1;
+      const u = catchBall ? (phase - (flight - 1)) / (3 - flight) : phase / (flight - 1);
+      const x = mix(inside, outside, catchBall ? 1 - ease(u) : ease(u));
+      const y = handY + (catchBall ? 4 : -2) * sin(PI * u);
+      return [side * mix(10, x, f), mix(-1, y, f), side * (10 + 6 * f), -6];
+    };
+    p.near = hand(-1, 0);
+    p.far = hand(1, 1);
+    p.bob *= 1 - f;
+    p.look = -0.65 * f * cos(beat * PI);
+    p.pitch = -f;
+    p.tilt = 0.11 * p.look;
+    p.balls = [];
+    for (let i = 0; i < 9; i++) {
+      const age = beat - i;
+      if (age < (i < 3 ? flight - 3 : 0) || age >= 3) continue;
+      const side = i % 2 ? 1 : -1;
+      const u = clamp(age / flight);
+      let x = side * mix(inside, -outside, u);
+      let y = handY - 6 - 4 * 62 * u * (1 - u);
+      if (age < 0 || age > flight) {
+        const [hx, hy] = (age < 0 ? side : -side) === 1 ? p.far : p.near;
+        x = hx;
+        y = hy - 6;
+      }
+      const size = i < 3 ? smooth(flight - 3, 0, age) : i >= 6 ? smooth(0, 3 - flight, 3 - age) : 1;
+      p.balls.push([x, y, size, [ink, grey, graphite][i % 3]]);
+    }
+  }
+
+  function studio(seated, mug, growth = 0) {
     local(desk, 0);
     oval(18, -1, 42, 1.5, ink + "12");
     // Tuck the stool under the table when he steps away.
@@ -149,12 +194,184 @@
     ctx.restore();
 
     local(11, 0);
+    if (growth) {
+      local(0, -8);
+      ctx.scale(1, 1 + 0.86 * growth);
+      ctx.translate(0, 8);
+    }
     draw("M0 -7 Q-2 -15 -7 -19 M0 -8 Q1 -17 5 -21 M0 -8 Q1 -13 8 -14", null, grey, 1.15);
     oval(-5.4, -16.8, 2.5, 5.2, graphite, -0.72);
     oval(3.1, -19, 2.4, 5.1, ink, 0.45);
     oval(6.6, -13.6, 2.0, 4.4, grey, 1.03);
+    if (growth) {
+      ctx.restore();
+      local(0, -9, 0, growth);
+      draw("M0 0Q-5 -14 3 -23Q7 -30 3 -38", null, graphite, 1.6);
+      oval(-3, -27, 3.2, 6.8, ink, -0.83);
+      oval(9, -23, 3.1, 6.5, graphite, 0.86);
+      ctx.restore();
+    }
     draw("M-6.5 -9 L6.5 -9 L5 0 L-5 0Z", "#a7a9af");
     box(-7.3, -10, 14.6, 2.8, 0.9, graphite);
+    ctx.restore();
+  }
+
+  function waterPlant(p, t) {
+    const { pour, bloom, drift } = p;
+    if (pour) {
+      const tip = smooth(0.7, 1, t) * smooth(0, 0.35, 2.45 - t);
+      local(-26, -15 - 12 * pour, -0.48 * tip, pour);
+      draw("M6 -4C18 -8 18 6 6 4", null, ink, 2);
+      draw("M-5 5L-16 -9L-15 -11L-6 -1Z", graphite);
+      draw("M-19 -8L-17 -14L-13 -11L-15 -8Z", ink);
+      box(-7, -6, 15, 13, 2, graphite);
+      box(-8, -7, 17, 2, 1);
+      line(paper, 1, -3, -3, -3, 3);
+      ctx.restore();
+      for (let i = 0; i < 10; i++) {
+        const u = (t - 1 - i * 0.115) / 0.4;
+        if (u >= 0 && u < 1) oval(-46 + u * (2 - 5 * (i % 2)), -28 + 12 * u * u, 1, 1.65, graphite, -0.3);
+      }
+    }
+    if (!bloom) return;
+    local(14 - x + 81 * drift, -47 - 42 * drift - 8 * sin(3 * PI * drift), drift * 5, bloom);
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(PI / 3);
+      oval(0, -5, 2.7, 4.3, graphite);
+    }
+    oval(0, 0, 3.5, 3.5, paper);
+    oval(0, 0, 2.3, 2.3);
+    ctx.restore();
+  }
+
+  // Two columns and a tiny plot make the sheet legible even upside down.
+  function article(size, angle) {
+    local(0, 0, angle, size);
+    box(-10.5, -12, 21, 24, 1.2);
+    box(-9.2, -10.7, 18.4, 21.4, 0.5, paper);
+    box(-7, -8.7, 14, 2.2, 0.5);
+    for (let j = 0; j < 6; j++) {
+      const y = -4 + 2.4 * j;
+      line(grey, 1.2, -7, y, -1.5, y);
+      if (j > 2) line(grey, 1.2, 1.5, y, 7, y);
+    }
+    line(ink, 1.25, 1, 0, 3, -3, 5, -1.5, 7, -5);
+    ctx.restore();
+  }
+
+  function wastebasket(p, t) {
+    const { crumple, throwX, throwY } = p;
+    const goal = 32 - x;
+    const u = clamp((t - 2.35) / 1.12);
+    const hit = smooth(3.43, 3.52, t) * smooth(0, 0.25, 3.84 - t);
+    const size = smooth(0, 0.4, t) * smooth(0, 0.4, duration - t);
+    local(goal, 0, 0, size);
+    ctx.scale(1 + 0.12 * hit, 1 - 0.15 * hit);
+    draw("M-9 -17H9L6 -1H-6Z", grey, graphite, 1.5);
+    oval(0, -17, 9.5, 2.4, ink);
+    for (const i of [-1, 0, 1]) line(paper, 1, 4 * i, -12, 3 * i, -4);
+    if (hit) {
+      for (const side of [-1, 1]) line(graphite, 1.4, 9 * side, -22, (9 + 5 * hit) * side, -22 - 4 * hit);
+    }
+    ctx.restore();
+    if (t > 3.53) return;
+    local(mix(throwX, goal, u), mix(throwY, -17, u) - 4 * 48 * u * (1 - u), 3 * PI * u + crumple, size * smooth(0, 0.09, 3.53 - t));
+    if (crumple < 1) article(0.8 - 0.6 * crumple, -0.2 * crumple);
+    if (crumple > 0) {
+      local(0, 0, 0, crumple);
+      draw("M-5 -2L-2 -5L3 -4L5 0L3 4L-2 5L-5 2Z", paper, ink, 1.5);
+      line(grey, 1, -3, -1, 0, -2, -1, 1, 2, 2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // Revolve the teapot profile around its vertical axis. Project the handle,
+  // spout and mesh together, drawing the far side first.
+  function utahTeapot(yaw) {
+    const c = cos(yaw),
+      s = sin(yaw);
+    const profile = [
+      [7, 9],
+      [11, 7],
+      [13, 3],
+      [12, -2],
+      [9, -7],
+      [6, -8],
+      [3, -10],
+      [2, -10],
+    ];
+    const project = (x, y, z) => [x * c - z * s, y + 0.24 * (x * s + z * c)];
+    const handle = () => {
+      const points = [project(8, -6, 0), project(23, -10, 0), project(23, 4, 0), project(10, 6, 0)];
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      ctx.bezierCurveTo(...points[1], ...points[2], ...points[3]);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = paper;
+      ctx.stroke();
+    };
+    const spout = () => {
+      const lip = project(-23, -10, 0);
+      ctx.beginPath();
+      ctx.moveTo(...project(-10, -2, 0));
+      ctx.bezierCurveTo(...project(-17, 0, 0), ...project(-14, -11, 0), ...lip);
+      ctx.bezierCurveTo(...project(-18, -9, 0), ...project(-20, 5, 0), ...project(-10, 6, 0));
+      ctx.fillStyle = paper;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+      oval(...lip, 2.8, 1.1);
+      line(graphite, 1, ...project(-17, -6, 0), ...project(-20, -6, 0));
+      line(graphite, 1, ...project(-14, -1, 0), ...project(-18, 1, 0));
+    };
+    (s < 0 ? handle : spout)();
+    draw("M-7 9Q-16 6 -12 -3L-9 -7L-3 -10H3L9 -7L12 -3Q16 6 7 9Q0 12 -7 9Z", paper, ink, 1.3);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * PI) / 6;
+      const front = sin(a + yaw) > 0;
+      line(front ? graphite : "#d9dadd", front ? 0.9 : 0.6, ...profile.flatMap(([r, y]) => project(r * cos(a), y, r * sin(a))));
+    }
+    for (const [r, y] of profile.slice(0, 6)) {
+      ctx.beginPath();
+      ctx.ellipse(0, y, r, r * 0.24, 0, 0, PI);
+      ctx.strokeStyle = graphite;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    oval(0, -11, 2.4, 1.8);
+    (s < 0 ? spout : handle)();
+  }
+
+  function tea(p, t) {
+    const { pour, sip } = p;
+    const size = smooth(0.35, 1.15, t) * smooth(0, 0.6, 4.65 - t);
+    const potY = -67 + 2 * sin(t * 3) * (1 - pour);
+    const fill = smooth(3.1, 3.35, t) * smooth(0, 0.2, 3.98 - t);
+    if (fill) {
+      const base = potY + 8;
+      const end = mix(base, -27, fill);
+      line(graphite, 1.8, 20, base, 21, end);
+      oval(21, end, 1.6, 2.2, graphite);
+    }
+    if (size) {
+      local(43, potY, -0.73 * pour, size);
+      utahTeapot(2 * PI * smooth(0.55, 2.6, t));
+      ctx.restore();
+    }
+    const cx = p.far[0] - 3,
+      cy = p.far[1] - 14 + p.bob;
+    local(cx, cy, 0, smooth(0, 0.4, t) * smooth(0, 0.4, duration - t));
+    ctx.scale(-1, 1);
+    cup(0, 0, -0.65 * sip);
+    if (t > 4 && t < 5) {
+      const f = sin(PI * (t - 4));
+      line(grey, 1, -1, -5, -2, -5 - 4 * f, 0, -5 - 8 * f);
+    }
     ctx.restore();
   }
 
@@ -334,7 +551,7 @@
       line(tint, 5.2, side * 5, -10, ex, ey, x, y);
       line(graphite, 3.8, mix(ex, x, 0.7), mix(ey, y, 0.7), x, y);
     };
-    const armsInFront = p.mood === "cross" || p.vr;
+    const armsInFront = p.mood === "cross" || p.vr || p.sheet || state === "basket" || state === "teapot";
     if (!armsInFront) {
       arm(1, p.far);
       hand(p.far);
@@ -348,12 +565,32 @@
     if (armsInFront) arm(1, p.far);
     arm(-1, p.near);
     if (p.vr) headset(p);
+    if (p.sheet) {
+      local(p.sheet.x, p.sheet.y);
+      article(p.sheet.size, p.sheet.angle);
+      ctx.restore();
+    }
     if (armsInFront) hand(p.far);
     hand(p.near);
+    if (p.balls) {
+      for (const [bx, by, size, color] of p.balls) {
+        local(bx, by, 0, size);
+        oval(0, 0, 4.9, 4.9, paper);
+        oval(0, 0, 4.1, 4.1, color);
+        oval(-1.3, -1.5, 1.1, 0.9, paper, -0.6);
+        ctx.restore();
+      }
+    }
     ctx.restore();
   }
 
   function effects(p, t) {
+    if (p.puzzled) {
+      local(21, -65 - 2 * p.puzzled, 0.18, p.puzzled);
+      draw("M-4 -3C-4 -10 5 -10 4 -4C4 -1 0 -2 0 2", null, graphite, 2);
+      oval(0, 6, 1.25, 1.25, graphite);
+      ctx.restore();
+    }
     if (p.mood === "sleep") {
       for (let i = 0; i < 3; i++) {
         const f = (t * 0.42 + i / 3) % 1;
@@ -397,10 +634,26 @@
     x = 0,
     y = 0,
     direction = 1;
+  const actions = {
+    hello: 2.3,
+    juggle: 5,
+    sit: 0.48,
+    vr: 6.4,
+    cube: 5,
+    scan: 5.5,
+    assistant: 6,
+    plane: 5.6,
+    stretch: 2.5,
+    ponder: 3.1,
+    water: 6.4,
+    basket: 4.8,
+    read: 5.6,
+    teapot: 6.6,
+  };
   let time = 0,
     start = 0,
     state = "hello",
-    duration = 2.3,
+    duration = actions.hello,
     nextBlink = 1.6;
   let walkFrom,
     destination,
@@ -416,24 +669,59 @@
     pointer = null;
   let taps = 0,
     lastTap = -Infinity;
-  let lastActivity = null;
+  let lastActivity = "hello";
+  let penultimateActivity = null;
+  let justLeftDesk = false;
+  let ride = null;
   let paused = reduced.matches,
     visible = false,
     frameId,
     lastFrame;
 
-  // Weights compensate for the exclusions below. Scan, VR and plane each average 10% of automatic choices.
-  const activityWeights = { work: 170, stretch: 99, ponder: 99, cube: 75, scan: 100, nap: 34, vr: 100, plane: 203 };
-  const specialActivities = new Set(["cube", "scan", "vr", "plane", "assistant"]);
-  const actions = { sit: 0.48, vr: 6.4, cube: 5, scan: 5.5, assistant: 6, plane: 5.6, stretch: 2.5, ponder: 3.1 };
+  // With nextWeight's desk and repeat restrictions, the assistant needs a
+  // higher weight to match hello, scan, VR and cube at 6.8% each over time.
+  const activityWeights = {
+    work: 18.742,
+    stretch: 9.888,
+    ponder: 9.319,
+    read: 10,
+    hello: 9.253,
+    juggle: 7.105,
+    water: 7.105,
+    basket: 30.685,
+    teapot: 7.105,
+    scan: 9.253,
+    vr: 9.253,
+    assistant: 12.713,
+    plane: 12.305,
+    cube: 9.253,
+    nap: 7.921,
+  };
   const atLaptop = (action) => action === "assistant" || action === "plane";
   const usesDesk = (action) => action === "work" || action === "nap" || atLaptop(action);
 
-  function chooseActivity(previous) {
-    const choices = Object.entries(activityWeights).filter(([name]) => {
-      if (name === previous || (usesDesk(previous) && usesDesk(name))) return false;
-      return !(specialActivities.has(previous) && specialActivities.has(name));
-    });
+  function rememberActivity(action) {
+    penultimateActivity = lastActivity;
+    lastActivity = action;
+  }
+
+  function nextWeight(name, weight) {
+    if (name === lastActivity || name === penultimateActivity) return 0;
+    if (usesDesk(lastActivity) && usesDesk(name)) return 0;
+    if (name === "basket") {
+      if (!justLeftDesk || !usesDesk(lastActivity) || lastActivity === "nap") return 0;
+      return lastActivity === "plane" ? weight * 0.5 : weight;
+    }
+    if (name === "stretch" && justLeftDesk) return weight * (lastActivity === "nap" ? 3 : 1.75);
+    if (name === "ponder" && lastActivity === "read") return weight * 2;
+    if (name === "work" && lastActivity === "ponder") return weight * 1.6;
+    return weight;
+  }
+
+  function chooseActivity() {
+    const choices = Object.entries(activityWeights)
+      .map(([name, weight]) => [name, nextWeight(name, weight)])
+      .filter(([, weight]) => weight > 0);
     let roll = between(
       0,
       choices.reduce((sum, [, weight]) => sum + weight, 0)
@@ -455,6 +743,8 @@
 
   function begin(action, seconds = Infinity) {
     seatFrom = seated();
+    // Selecting a desk activity is not enough: he might be picked up on the way.
+    justLeftDesk = state === "stand" && action === "idle";
     start = time;
     state = action;
     duration = seconds;
@@ -473,20 +763,28 @@
     begin("walk", steps * 0.32);
   }
 
+  // Reuse the same props and hand positions after a window resize.
+  function activityX(action) {
+    if (action === "sit" || atLaptop(action)) return desk;
+    if (action === "scan" || action === "water") return 56;
+    if (action === "basket") return desk - 6;
+    if (action === "teapot") return 40;
+    if (action === "juggle") return desk / 2 + 14;
+    return null;
+  }
+
   function wander() {
-    const action = chooseActivity(lastActivity);
-    lastActivity = action;
-    if (action === "work" || action === "nap") walkTo(desk, "sit");
-    else if (action === "scan") walkTo(56, "scan");
-    else if (atLaptop(action)) walkTo(desk, action);
-    else walkTo(between(40, max(41, desk * 0.48)), action);
+    const action = chooseActivity();
+    rememberActivity(action);
+    const next = action === "work" || action === "nap" ? "sit" : action;
+    walkTo(activityX(next) ?? between(40, max(41, desk * 0.48)), next);
   }
 
   function scene(action) {
     if (drag || state === "held" || state === "fall") return false;
-    lastActivity = action;
+    rememberActivity(action);
     taps = 0;
-    const target = action === "scan" ? 56 : desk;
+    const target = activityX(action);
     if (paused || abs(target - x) < 1) {
       direction = 1;
       x = target;
@@ -528,11 +826,12 @@
       case "land":
         begin("cross", 2.3);
         break;
-      case "escape":
-        lastActivity = "ponder";
-        walkTo(x > desk * 0.6 ? 39 : desk, "ponder");
-        break;
       case "hello":
+      case "juggle":
+      case "water":
+      case "basket":
+      case "read":
+      case "teapot":
       case "vr":
       case "cube":
       case "scan":
@@ -552,8 +851,12 @@
 
   function animate(dt) {
     time += dt;
-    if (time >= start + duration) advance();
     if (time > nextBlink + 0.2) nextBlink = time + between(2.4, 5.1);
+    if (ride) {
+      if (ride.update(dt)) finishRide();
+      return;
+    }
+    if (time >= start + duration) advance();
     if (state === "walk") {
       const f = clamp((time - start) / duration);
       x = mix(walkFrom, destination, f);
@@ -616,6 +919,71 @@
       p.far = [10 + 11 * sit, -1 - 13 * sit, 12, -7];
     }
     switch (state) {
+      case "water": {
+        p.pour = smooth(0, 0.65, t) * smooth(0, 0.65, 2.95 - t);
+        p.growth = smooth(1.95, 3.55, t) * smooth(0.25, 2.35, duration - t);
+        p.bloom = smooth(3.35, 3.95, t) * smooth(0.2, 0.95, duration - t);
+        p.drift = smooth(4, 6.25, t);
+        p.near = [-10 - 6 * p.pour, -1 - 15 * p.pour, -14, -6];
+        p.lean = -0.055 * p.pour;
+        p.tilt = f * (0.12 - 0.28 * p.growth);
+        p.pitch = f * mix(1 - p.growth, -1, smooth(4, 4.9, t));
+        p.look = f * mix(-1, 1, p.drift);
+        break;
+      }
+      case "basket": {
+        const crumple = smooth(0.55, 1.35, t);
+        const aim = smooth(1.38, 2.03, t);
+        const shot = smooth(2.06, 2.35, t);
+        const lower = smooth(2.48, 3.18, t);
+        const arc = clamp((t - 2.35) / 1.12);
+        const cheer = smooth(3.45, 3.7, t) * smooth(0.3, 0.7, duration - t);
+        p.crumple = crumple;
+        p.throwX = -2 - 16 * aim - 6 * shot;
+        p.throwY = -19 - 8 * aim - 15 * shot;
+        p.squat = 3 * aim * (1 - shot);
+        p.bob = -3 * cheer;
+        p.near = [
+          mix(-10, p.throwX - 8 + 8 * crumple, f * (1 - lower)) - 6 * cheer,
+          mix(-1, p.throwY + 12 - p.squat + 6 * crumple, (1 - lower) * f) - 19 * cheer,
+          -14,
+          -6 - 7 * shot * (1 - lower) - 5 * cheer,
+        ];
+        p.far = [10 - 8 * crumple * (1 - aim) + 6 * cheer, -1 - 6 * f * (1 - aim) - 20 * cheer, 12, -7 - 5 * cheer];
+        p.look = -f * aim;
+        p.pitch = f * (0.6 - 1.6 * shot * (1 - arc) - sin(PI * arc));
+        p.tilt = -0.15 * aim * f;
+        p.mood = t < 3.4 ? "focus" : "smile";
+        break;
+      }
+      case "read": {
+        const turn = smooth(1.75, 2.52, t);
+        const puzzled = smooth(2.55, 2.95, t) * smooth(0.35, 1, duration - t);
+        const lower = smooth(0, 0.6, duration - t);
+        const scratch = sin(16 * t) * puzzled;
+        p.sheet = { size: f, angle: PI * turn + 0.12 * puzzled, x: 6 * puzzled, y: -6 * f };
+        p.puzzled = puzzled;
+        p.near = [-10 - 4 * puzzled, -1 - 5 * f - 31 * puzzled + 2 * scratch, -13 - 7 * puzzled, -5 - 12 * puzzled];
+        p.far = [10 + 6 * puzzled, -1 - 5 * f, 13, -5];
+        p.pitch = lower * (1 - 1.7 * puzzled);
+        p.look = 0.56 * sin(6 * t) * (1 - puzzled) - 0.6 * puzzled;
+        p.tilt = 0.15 * turn * f + 0.08 * puzzled;
+        p.mood = t < 4.7 ? "focus" : "smile";
+        break;
+      }
+      case "teapot": {
+        p.pour = smooth(2.5, 3.08, t) * smooth(0, 0.5, 4.49 - t);
+        p.sip = smooth(4.68, 5.25, t) * smooth(0.45, 1.02, duration - t);
+        p.far = [10 + 14 * f - 17 * p.sip, -1 - 10 * f - 6 * p.sip, 12, -6];
+        p.look = f * (1 - p.sip);
+        p.pitch = f * (-1 + 1.6 * p.pour);
+        p.blink = max(p.blink, p.sip);
+        p.tilt = -0.16 * p.sip;
+        break;
+      }
+      case "juggle":
+        juggle(p, t, f);
+        break;
       case "hello":
       case "wink": {
         const wave = sin(t * 12) * 0.4;
@@ -782,7 +1150,11 @@
     ctx.clearRect(0, -height, width, height);
     const t = time - start;
     const p = pose(t);
-    studio(p.sit, p.mug);
+    if (ride) {
+      ride.paint(width, height, x, p, paused);
+      return;
+    }
+    studio(p.sit, p.mug, p.growth);
     oval(x, -1, max(4, 14 + y * 0.025), 1.35, ink + "26");
     local(x, y);
     ctx.scale(direction, 1);
@@ -796,6 +1168,9 @@
       cup(50 - 36 * reach - 5 * p.sip, -24 - 5 * sin(reach * PI) - 5 * p.sip, p.sip * 0.68);
     }
     effects(p, t);
+    if (state === "water") waterPlant(p, t);
+    if (state === "basket") wastebasket(p, t);
+    if (state === "teapot") tea(p, t);
     if (state === "scan") scan(t, p.shutter);
     if (state === "assistant") assistant(t, p);
     ctx.restore();
@@ -822,6 +1197,7 @@
     motion.toggleAttribute("data-paused", paused);
     motion.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
     motion.querySelector("path").setAttribute("d", paused ? "M2 1L11 6L2 11Z" : "M2 1h3v10H2zM7 1h3v10H7z");
+    if (ride && !room.hidden) paint();
   }
 
   function fit() {
@@ -838,10 +1214,9 @@
       width = size.width;
       height = size.height;
       desk = width - 61;
-      if (state === "walk")
-        walkTo(nextState === "sit" || atLaptop(nextState) ? desk : nextState === "scan" ? 56 : clamp(destination, 36, desk - 26), nextState);
-      else if (state === "scan") x = 56;
+      if (state === "walk") walkTo(activityX(nextState) ?? clamp(destination, 36, desk - 26), nextState);
       else if (seated() > 0) x = desk;
+      else x = activityX(state) ?? x;
       x = clamp(x, 29, width - 29);
       y = max(80 - height, y);
       ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, canvas.height);
@@ -851,14 +1226,61 @@
     syncMotion();
   }
 
+  // Only load the game when someone discovers it. It shares the room's
+  // animation clock, so pausing or leaving the page also stops the ride.
+  async function startRide() {
+    begin("escape");
+    const request = start;
+    try {
+      const { createRide } = await import(room.dataset.rideSrc);
+      if (state !== "escape" || request !== start) return;
+      ride = createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, box, local, portrait, studio, body, smooth, clamp, mix }, status);
+    } catch {
+      if (state === "escape" && request === start) begin("cross", 1.2);
+      return;
+    }
+    room.setAttribute("data-riding", "");
+    plant.hidden = laptop.hidden = true;
+    exitRide.hidden = false;
+    actor.style.transform = "";
+    actor.setAttribute("aria-label", "Jump over obstacles. Hold for a longer jump. Escape ends the ride.");
+    actor.removeAttribute("aria-describedby");
+    if (!room.hidden) actor.focus({ preventScroll: true });
+    paint();
+  }
+
+  function finishRide() {
+    const refocus = document.activeElement === exitRide;
+    ride = null;
+    room.removeAttribute("data-riding");
+    plant.hidden = laptop.hidden = false;
+    exitRide.hidden = true;
+    actor.setAttribute("aria-label", greeting);
+    actor.setAttribute("aria-describedby", "mini-simon-help");
+    if (refocus) actor.focus({ preventScroll: true });
+    x = width * 0.34;
+    direction = 1;
+    seatFrom = 0;
+    taps = 0;
+    rememberActivity("hello");
+    begin("hello", 1.6);
+    paint();
+  }
+
   function react() {
-    if (state === "fall" || state === "held") return;
-    taps = time - lastTap < 2 ? taps + 1 : 1;
-    lastTap = time;
+    if (ride) {
+      if (!paused) ride.jump();
+      return;
+    }
+    if (state === "fall" || state === "held" || state === "escape") return;
+    const now = performance.now();
+    taps = now - lastTap < 2000 ? taps + 1 : 1;
+    lastTap = now;
     if (state === "sleep") begin("wake", 1.3);
     else if (taps >= 4) {
-      begin("escape", 1.2);
       taps = 0;
+      startRide();
+      return;
     } else if (taps === 3) begin("cross", 2);
     else if (taps === 2) begin("surprise", 0.85);
     else begin("wink", 1.4);
@@ -878,6 +1300,7 @@
   }
 
   function release() {
+    if (ride) ride.release();
     drag = null;
     if (state !== "held") return;
     speed = 0;
@@ -891,6 +1314,12 @@
 
   actor.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button !== 0 || drag) return;
+    if (ride) {
+      actor.focus({ preventScroll: true });
+      actor.setPointerCapture(e.pointerId);
+      if (!paused) ride.jump(true);
+      return;
+    }
     actor.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, fromX: x, fromY: y, moved: false };
   });
@@ -903,6 +1332,7 @@
     hold(drag.fromX + dx, drag.fromY + dy);
   });
   actor.addEventListener("pointerup", (e) => {
+    if (ride) ride.release();
     if (drag?.id !== e.pointerId) return;
     if (!drag.moved && state !== "held") react();
     release();
@@ -913,12 +1343,20 @@
     if (e.detail === 0) react();
   });
   actor.addEventListener("keydown", (e) => {
+    if (ride) {
+      if ([" ", "ArrowUp", "Enter"].includes(e.key)) {
+        e.preventDefault();
+        if (!paused && !e.repeat) ride.jump(true);
+      }
+      return;
+    }
     if (e.key === "Escape") release();
     if (!e.key.startsWith("Arrow")) return;
     e.preventDefault();
     hold(x + ({ ArrowLeft: -12, ArrowRight: 12 }[e.key] || 0), y + ({ ArrowUp: -18, ArrowDown: 18 }[e.key] || 0));
   });
   actor.addEventListener("keyup", (e) => {
+    if (ride && [" ", "ArrowUp", "Enter"].includes(e.key)) ride.release();
     if (e.key.startsWith("Arrow")) release();
   });
   actor.addEventListener("blur", release);
@@ -927,8 +1365,11 @@
     const bounds = room.getBoundingClientRect();
     pointer = { x: e.clientX - bounds.left, y: e.clientY - bounds.bottom, seen: time };
   });
-  room.querySelector(".mini-simon-plant").addEventListener("click", () => scene("scan"));
-  const laptop = room.querySelector(".mini-simon-laptop");
+  room.addEventListener("keydown", (e) => {
+    if (ride && e.key === "Escape") finishRide();
+  });
+  exitRide.addEventListener("click", finishRide);
+  plant.addEventListener("click", () => scene("scan"));
   const laptopLabels = { assistant: laptop.title, plane: "Launch a paper plane" };
   let nextLaptopScene = "assistant";
   laptop.addEventListener("click", () => {
@@ -940,6 +1381,7 @@
   motion.addEventListener("click", () => {
     paused = !paused;
     syncMotion();
+    if (ride && !paused) actor.focus({ preventScroll: true });
   });
   reduced.addEventListener("change", () => {
     paused = reduced.matches;

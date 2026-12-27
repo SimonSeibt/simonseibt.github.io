@@ -8,7 +8,7 @@ profile:
   align: left
   image: me_sketch_3-web.jpg
   alt: Portrait of Simon Seibt
-  image_circular: false # crops the image to make it circular <p>📧 simon.seibt@ieee.org</p><br/><br/>
+  image_circular: true
   more_info: >
 
 news: true  # includes a list of news items
