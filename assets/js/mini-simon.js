@@ -668,7 +668,8 @@
     gazeY = 0,
     pointer = null;
   let taps = 0,
-    lastTap = -Infinity;
+    lastTap = -Infinity,
+    lastWasTouch = false;
   let lastActivity = "hello";
   let penultimateActivity = null;
   let canFollowUp = true; // The opening wave counts as the first activity.
@@ -702,8 +703,8 @@
   const usesDesk = (action) => action === "work" || action === "nap" || atLaptop(action);
 
   function rememberActivity(action) {
-    // Only the first activity after a stop can trigger another one.
-    canFollowUp = state === "idle";
+    // Only the first activity in a sequence can trigger another one.
+    canFollowUp = state === "idle" || state === "tap";
     penultimateActivity = lastActivity;
     lastActivity = action;
   }
@@ -748,7 +749,7 @@
     const wasIdle = state === "idle";
     seatFrom = seated();
     // Selecting a desk activity is not enough: he might be picked up on the way.
-    justLeftDesk = state === "stand" && action === "idle";
+    if (action !== "tap") justLeftDesk = state === "stand" && action === "idle";
     start = time;
     state = action;
     duration = seconds;
@@ -804,6 +805,9 @@
 
   function advance() {
     switch (state) {
+      case "tap":
+        wander();
+        break;
       case "hello":
       case "ponder":
         if (canFollowUp) wander();
@@ -980,6 +984,10 @@
       case "idle":
         // Leave a neutral, open-eyed pose on the canvas between activities.
         p.look = p.pitch = p.tilt = p.bob = p.blink = 0;
+        break;
+      case "tap":
+        // Acknowledge the first tap without walking away from a second one.
+        p.nod = 2 * sin((PI * t) / duration);
         break;
       case "hello":
       case "wink": {
@@ -1266,16 +1274,18 @@
     paint();
   }
 
-  function react() {
+  function react(touch = false) {
     if (ride) {
       if (!paused) ride.jump();
       return;
     }
     if (state === "fall" || state === "held" || state === "escape") return;
     const now = performance.now();
-    taps = now - lastTap < 2000 ? taps + 1 : 1;
+    taps = touch === lastWasTouch && now - lastTap < 2000 ? taps + 1 : 1;
     lastTap = now;
-    if (state === "sleep") begin("wake", 1.3);
+    lastWasTouch = touch;
+    if (touch && taps === 1 && !paused) begin("tap", 0.32);
+    else if (state === "sleep") begin("wake", 1.3);
     else if (taps >= 4) {
       taps = 0;
       startRide();
@@ -1333,7 +1343,7 @@
   actor.addEventListener("pointerup", (e) => {
     if (ride) ride.release();
     if (drag?.id !== e.pointerId) return;
-    if (!drag.moved && state !== "held") react();
+    if (!drag.moved && state !== "held") react(e.pointerType === "touch");
     release();
   });
   actor.addEventListener("lostpointercapture", release);
