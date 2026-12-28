@@ -671,6 +671,7 @@
     lastTap = -Infinity;
   let lastActivity = "hello";
   let penultimateActivity = null;
+  let canFollowUp = true; // The opening wave counts as the first activity.
   let justLeftDesk = false;
   let ride = null;
   let paused = reduced.matches,
@@ -701,6 +702,8 @@
   const usesDesk = (action) => action === "work" || action === "nap" || atLaptop(action);
 
   function rememberActivity(action) {
+    // Only the first activity after a stop can trigger another one.
+    canFollowUp = state === "idle";
     penultimateActivity = lastActivity;
     lastActivity = action;
   }
@@ -742,6 +745,7 @@
   }
 
   function begin(action, seconds = Infinity) {
+    const wasIdle = state === "idle";
     seatFrom = seated();
     // Selecting a desk activity is not enough: he might be picked up on the way.
     justLeftDesk = state === "stand" && action === "idle";
@@ -750,6 +754,7 @@
     duration = seconds;
     if (action === "held" || action === "fall" || action === "walk" || action === "scan") seatFrom = 0;
     if (action === "idle" || action === "work") seatFrom = Math.round(seatFrom);
+    if (wasIdle) syncMotion();
   }
 
   function walkTo(target, after) {
@@ -799,6 +804,11 @@
 
   function advance() {
     switch (state) {
+      case "hello":
+      case "ponder":
+        if (canFollowUp) wander();
+        else begin("idle");
+        break;
       case "walk":
         x = destination;
         direction = 1;
@@ -826,26 +836,9 @@
       case "land":
         begin("cross", 2.3);
         break;
-      case "hello":
-      case "juggle":
-      case "water":
-      case "basket":
-      case "read":
-      case "teapot":
-      case "vr":
-      case "cube":
-      case "scan":
-      case "stretch":
-      case "ponder":
-      case "stand":
-        begin("idle", between(1.6, 3.8));
-        break;
-      case "idle":
-        wander();
-        break;
       default:
-        if (seatFrom > 0.5) begin("work", between(4, 8));
-        else begin("idle", 2);
+        if (seated() > 0.5) begin("stand", 0.55);
+        else begin("idle");
     }
   }
 
@@ -983,6 +976,10 @@
       }
       case "juggle":
         juggle(p, t, f);
+        break;
+      case "idle":
+        // Leave a neutral, open-eyed pose on the canvas between activities.
+        p.look = p.pitch = p.tilt = p.bob = p.blink = 0;
         break;
       case "hello":
       case "wink": {
@@ -1185,18 +1182,20 @@
       paint();
       lastFrame = now;
     }
-    frameId = requestAnimationFrame(tick);
+    if (state === "idle") syncMotion();
+    else frameId = requestAnimationFrame(tick);
   }
 
   function syncMotion() {
     cancelAnimationFrame(frameId);
-    if (!paused && !room.hidden && visible && !document.hidden) {
+    const stopped = paused || state === "idle";
+    if (!stopped && !room.hidden && visible && !document.hidden) {
       lastFrame = performance.now();
       frameId = requestAnimationFrame(tick);
     }
     motion.toggleAttribute("data-paused", paused);
-    motion.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
-    motion.querySelector("path").setAttribute("d", paused ? "M2 1L11 6L2 11Z" : "M2 1h3v10H2zM7 1h3v10H7z");
+    motion.setAttribute("aria-label", stopped ? "Play animation" : "Pause animation");
+    motion.querySelector("path").setAttribute("d", stopped ? "M2 1L11 6L2 11Z" : "M2 1h3v10H2zM7 1h3v10H7z");
     if (ride && !room.hidden) paint();
   }
 
@@ -1360,6 +1359,9 @@
     if (e.key.startsWith("Arrow")) release();
   });
   actor.addEventListener("blur", release);
+  room.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse" && !e.buttons && !paused && !drag && state === "idle") wander();
+  });
   room.parentElement.addEventListener("pointermove", (e) => {
     if (room.hidden || paused || e.pointerType !== "mouse") return;
     const bounds = room.getBoundingClientRect();
@@ -1379,6 +1381,11 @@
     laptop.setAttribute("aria-label", laptop.title);
   });
   motion.addEventListener("click", () => {
+    if (state === "idle") {
+      paused = false;
+      wander();
+      return;
+    }
     paused = !paused;
     syncMotion();
     if (ride && !paused) actor.focus({ preventScroll: true });
