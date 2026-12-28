@@ -20,12 +20,12 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/metadata.liquid
     upstream_sha256: 1446b2572062335b5fc44e16b6090ff197e03b3503009660f79a6a39cd383584
-    local_sha256: cfb7a712c394795ecb3eb810c13d34b6daeaef0374d1ed88eb52a0456d59b206
-    acknowledged_at: '2026-10-17'
+    local_sha256: bb07abf2a192ab736529be63c54f0b6a68da89196aab287b338fe006ecef7d36
+    acknowledged_at: '2026-12-28'
   assets/css/main.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: assets/css/main.scss
     upstream_sha256: 437c6c911c596391413e435dc0ea7095e682e85c572c1fd3fff69f9597455b3e
     local_sha256: a6a6d60618497aaaccbe7da08f42ff71377cf8ac50f062477112aa59dd41868e
-    acknowledged_at: '2026-12-27'
+    acknowledged_at: '2026-12-28'

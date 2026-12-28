@@ -1,6 +1,10 @@
 // Distances stay in drawing units so resizing never changes the timing.
-// The cities share one continuous road, with faster sections towards the finish.
-const cities = ["Nürnberg", "Fürth", "Erlangen"];
+// Speed is in drawing units per second and changes at the two city markers.
+const cities = [
+  { name: "Nürnberg", speed: 100 },
+  { name: "Fürth", speed: 112 },
+  { name: "Erlangen", speed: 124 },
+];
 const section = 1200,
   finish = cities.length * section;
 const route = [
@@ -56,7 +60,7 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
     held = false;
   const tilt = () => -0.21 * sin(2 * PI * flight);
   const announce = () => {
-    status.textContent = "Cycling through " + cities[city] + ".";
+    status.textContent = "Cycling through " + cities[city].name + ".";
   };
   announce();
 
@@ -104,7 +108,7 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
         elapsed = 0;
       }
     } else if (stage === "race") {
-      distance += mix(94, 132, distance / finish) * dt;
+      distance += cities[city].speed * dt;
       advanceJump(dt);
       if (hit()) {
         stage = "bump";
@@ -122,14 +126,21 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
     return false;
   }
 
-  // A shared cap for the short dressing animation and the riding pose.
-  function cap() {
-    const crown = "M-16 -7 C-17 -16 -10 -23 0 -23 C10 -23 16 -18 16 -10 Q0 -13 -16 -7Z";
-    draw(crown, paper);
-    draw("M-15 -8 Q-12 -18 2 -22 Q-4 -18 -5 -10Z", "#d9dce0");
-    draw("M2 -22 Q-4 -18 -5 -10", null, grey, 0.7);
-    draw(crown, null, ink, 1.5);
-    draw("M-16 -7 C-5 -14 14 -14 23 -10 Q26 -8 16 -6 Q1 -11 -16 -7Z", ink);
+  function helmet(fastened = 1) {
+    // The straps settle around the ear as the shell comes down.
+    if (fastened > 0) {
+      ctx.save();
+      ctx.globalAlpha *= fastened;
+      draw("M-17 -4 L-11 9 L-9 -8 M-11 9 Q-7 18 2 17", null, ink, 1.6);
+      oval(-10.8, 9.2, 1.7, 1.7);
+      ctx.restore();
+    }
+    const shell = "M-19 -9 C-19 -18 -10 -25 0 -25 C11 -25 18 -18 18 -10 Q18 -7 15 -7 Q-2 -10 -12 -3 Q-19 2 -19 -9Z";
+    draw(shell, paper);
+    draw("M-19 -9 Q-17 -18 -6 -23 Q-14 -17 -14 -10 Q1 -16 18 -11 L16 -7 Q-3 -10 -12 -3 Q-19 2 -19 -9Z", pale);
+    draw(shell, null, ink, 1.8);
+    draw("M-17 -3 Q-4 -13 16 -8", null, ink, 2.4);
+    draw("M-14 -12 Q-12 -17 -7 -19 M-5 -15 Q-3 -19 1 -21 M5 -15 Q7 -18 9 -19", null, ink, 2.6);
   }
 
   function tire(x, phase) {
@@ -196,7 +207,7 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
     line(graphite, 4.2, 0, hip - 8, 6, mix(-20, -29, mount), mix(4, 13, mount), mix(-15, -28, mount));
     local(-7 + 9 * mount + hop * 2 + shock * 5, hip - 31 + 5 * mount + hop * 2, 0.08 * mount + shock * 0.32 - wave * 0.2, mix(0.94, 0.85, mount));
     portrait({ ...p, look: 0.9 - wave, pitch: 0.12, blink: shock ? 0 : p.blink, mood: shock ? "shock" : "smile" });
-    cap();
+    helmet();
     ctx.restore();
     const handX = mix(mix(-17, 13, mount), -22 + 3 * sin(elapsed * 18), wave),
       handY = mix(-15, -28, mount) - 22 * wave;
@@ -663,10 +674,10 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
     bike(bikeX - riderX);
     ctx.restore();
     local(sx, 0, 0, mix(1 / scale, 1, smooth(0, 0.6, t)));
-    const capX = -16 * (1 - reach) - 13 * sin(PI * reach);
-    const capY = -9 - 36 * reach - 17 * sin(PI * reach);
-    const handX = mix(capX - 9 * reach, -10, hand);
-    const handY = mix(capY + 7 - 14 * reach, -15, hand);
+    const helmetX = -16 * (1 - reach) - 13 * sin(PI * reach);
+    const helmetY = -9 - 36 * reach - 17 * sin(PI * reach);
+    const handX = mix(helmetX - 9 * reach, -10, hand);
+    const handY = mix(helmetY + 7 - 14 * reach, -15, hand);
     body({
       ...p,
       sit: p.sit * (1 - smooth(0, 0.28, t)),
@@ -677,8 +688,8 @@ export function createRide({ ctx, ink, graphite, grey, paper, line, oval, draw, 
       near: [handX, handY, -12 - 6 * reach * (1 - hand), -6 - 14 * reach * (1 - hand)],
       far: [11, -1, 10, -7],
     });
-    local(capX, capY + p.bob, -0.65 * (1 - reach), 0.94 * smooth(0.12, 0.4, t));
-    cap();
+    local(helmetX, helmetY + p.bob, -0.65 * (1 - reach), 0.94 * smooth(0.12, 0.4, t));
+    helmet(smooth(0.77, 0.95, t));
     ctx.restore();
     ctx.restore();
   }
